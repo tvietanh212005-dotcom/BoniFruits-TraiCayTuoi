@@ -1,17 +1,77 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
+using System;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
 
 namespace TraiCayTuoi
 {
     public partial class TrangChu : System.Web.UI.Page
     {
+        string connectionString =
+            ConfigurationManager.ConnectionStrings["TraiCayTuoi"].ConnectionString;
+
+        // Số sản phẩm hiển thị cho mỗi danh mục trên trang chủ
+        const int SO_SAN_PHAM_MOI_DANH_MUC = 4;
+
+
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (!IsPostBack)
+            {
+                LoadDanhMuc();
+            }
+        }
 
+
+        // =========================================
+        // LẤY DANH SÁCH DANH MỤC (Repeater ngoài)
+        // =========================================
+
+        private void LoadDanhMuc()
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string sql = "SELECT MaDM, TenDM FROM DanhMuc ORDER BY ThuTu, TenDM";
+
+                SqlDataAdapter da = new SqlDataAdapter(sql, conn);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+
+                rptDanhMuc.DataSource = dt;
+                rptDanhMuc.DataBind();
+            }
+        }
+
+
+        // =========================================
+        // LẤY SẢN PHẨM CỦA 1 DANH MỤC (Repeater trong)
+        // Được gọi từ TrangChu.aspx:
+        //   DataSource='<%# LaySanPhamTheoDanhMuc(...) %>'
+        // nên phải là protected (trang .aspx mới gọi được)
+        // =========================================
+
+        protected DataTable LaySanPhamTheoDanhMuc(int maDM)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string sql = @"
+                    SELECT TOP (@SoLuong)
+                           MaSP, TenSP, DonGia, DonVi, HinhAnh, XuatXu
+                    FROM SanPham
+                    WHERE TrangThai = 1
+                      AND MaDM = @MaDM
+                    ORDER BY MaSP";
+
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.Add("@SoLuong", SqlDbType.Int).Value = SO_SAN_PHAM_MOI_DANH_MUC;
+                cmd.Parameters.Add("@MaDM", SqlDbType.Int).Value = maDM;
+
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+
+                return dt;
+            }
         }
     }
 }

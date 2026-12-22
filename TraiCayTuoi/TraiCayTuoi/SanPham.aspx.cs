@@ -1,7 +1,7 @@
-﻿using System;
+using System;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
-using System.Configuration;
 
 namespace TraiCayTuoi
 {
@@ -10,120 +10,128 @@ namespace TraiCayTuoi
         string connectionString =
             ConfigurationManager.ConnectionStrings["TraiCayTuoi"].ConnectionString;
 
+        // Mã danh mục đang lọc (0 = tất cả). Dùng trong SanPham.aspx để tô sáng nút danh mục.
+        protected int MaDMDangChon = 0;
+
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            // Đọc tham số trên URL: SanPham.aspx?MaDM=2&tuKhoa=tao
+            int.TryParse(Request.QueryString["MaDM"], out MaDMDangChon);
+
             if (!IsPostBack)
             {
                 string tuKhoa = Request.QueryString["tuKhoa"];
+                txtTimKiem.Text = tuKhoa;
 
-                if (!string.IsNullOrEmpty(tuKhoa))
-                {
-                    txtTimKiem.Text = tuKhoa;
-                    TimKiemSanPham(tuKhoa);
-                }
-                else
-                {
-                    LoadSanPham();
-                }
-            }
-        }
-        private void TimKiemSanPham(string tuKhoa)
-        {
-            using (SqlConnection conn =
-                   new SqlConnection(connectionString))
-            {
-                string sql = @"
-            SELECT MaSP,
-                   TenSP,
-                   MoTa,
-                   DonGia,
-                   SoLuong,
-                   HinhAnh,
-                   LoaiSP
-            FROM SanPham
-            WHERE TrangThai = 1
-            AND (
-                TenSP LIKE @TuKhoa
-                OR LoaiSP LIKE @TuKhoa
-            )
-            ORDER BY MaSP
-        ";
+                LoadDanhMuc();
+                LoadSanPham(MaDMDangChon, tuKhoa);
 
-                SqlCommand cmd =
-                    new SqlCommand(sql, conn);
-
-                cmd.Parameters.Add(
-                    "@TuKhoa",
-                    SqlDbType.NVarChar,
-                    100
-                ).Value = "%" + tuKhoa + "%";
-
-
-                SqlDataAdapter da =
-                    new SqlDataAdapter(cmd);
-
-
-                DataTable dt =
-                    new DataTable();
-
-
-                da.Fill(dt);
-
-
-                rptSanPham.DataSource =
-                    dt;
-
-                rptSanPham.DataBind();
+                lnkTatCa.CssClass = MaDMDangChon == 0 ? "active" : "";
             }
         }
 
 
-        // HIỂN THỊ DANH SÁCH SẢN PHẨM
-        private void LoadSanPham()
+        // =========================================
+        // DANH SÁCH NÚT LỌC DANH MỤC
+        // =========================================
+
+        private void LoadDanhMuc()
         {
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
-                string sql = @"
-                    SELECT MaSP,
-                           TenSP,
-                           MoTa,
-                           DonGia,
-                           SoLuong,
-                           HinhAnh,
-                           LoaiSP
-                    FROM SanPham
-                    WHERE TrangThai = 1
-                    ORDER BY MaSP
-                ";
+                string sql = "SELECT MaDM, TenDM FROM DanhMuc ORDER BY ThuTu, TenDM";
 
-                SqlDataAdapter da =
-                    new SqlDataAdapter(sql, conn);
-
+                SqlDataAdapter da = new SqlDataAdapter(sql, conn);
                 DataTable dt = new DataTable();
-
                 da.Fill(dt);
 
-                rptSanPham.DataSource = dt;
+                rptDanhMuc.DataSource = dt;
+                rptDanhMuc.DataBind();
 
-                rptSanPham.DataBind();
+                // Đổi tiêu đề trang theo tên danh mục đang xem
+                foreach (DataRow row in dt.Rows)
+                {
+                    if (Convert.ToInt32(row["MaDM"]) == MaDMDangChon)
+                    {
+                        lblTieuDe.Text = row["TenDM"].ToString();
+                        Page.Title = row["TenDM"].ToString();
+                    }
+                }
             }
         }
 
 
-        // TÌM KIẾM SẢN PHẨM
+        // =========================================
+        // HIỂN THỊ SẢN PHẨM (lọc theo danh mục + từ khóa)
+        //   maDM = 0        -> không lọc danh mục
+        //   tuKhoa rỗng     -> không lọc từ khóa
+        // Dùng tham số (@MaDM, @TuKhoa) để chống SQL Injection
+        // COLLATE Latin1_General_CI_AI: so sánh KHÔNG phân biệt hoa/thường
+        // và KHÔNG phân biệt dấu -> gõ "dua" vẫn tìm ra "Dừa", "Dưa hấu"...
+        // =========================================
+
+        private void LoadSanPham(int maDM, string tuKhoa)
+        {
+            tuKhoa = (tuKhoa ?? "").Trim();
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string sql = @"
+                    SELECT sp.MaSP, sp.TenSP, sp.MoTa, sp.DonGia, sp.SoLuong,
+                           sp.HinhAnh, sp.DonVi, sp.XuatXu, dm.TenDM
+                    FROM SanPham sp
+                    INNER JOIN DanhMuc dm ON dm.MaDM = sp.MaDM
+                    WHERE sp.TrangThai = 1
+                      AND (@MaDM = 0 OR sp.MaDM = @MaDM)
+                      AND (@TuKhoa = N''
+                           OR sp.TenSP COLLATE Latin1_General_CI_AI LIKE N'%' + @TuKhoa + N'%')
+                    ORDER BY dm.ThuTu, sp.MaSP";
+
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.Add("@MaDM", SqlDbType.Int).Value = maDM;
+                cmd.Parameters.Add("@TuKhoa", SqlDbType.NVarChar, 100).Value = tuKhoa;
+
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+
+                rptSanPham.DataSource = dt;
+                rptSanPham.DataBind();
+
+                // Thông báo số kết quả / không có kết quả
+                pnlKhongCo.Visible = dt.Rows.Count == 0;
+
+                if (tuKhoa != "")
+                {
+                    lblKetQua.Text = "Tìm thấy " + dt.Rows.Count +
+                        " sản phẩm cho từ khóa \"" + Server.HtmlEncode(tuKhoa) + "\"";
+                }
+                else
+                {
+                    lblKetQua.Text = dt.Rows.Count + " sản phẩm";
+                }
+            }
+        }
+
+
+        // =========================================
+        // NÚT TÌM KIẾM
+        // Chuyển sang URL có tham số để có thể quay lại / chia sẻ link
+        // =========================================
+
         protected void btnTimKiem_Click(object sender, EventArgs e)
         {
             string tuKhoa = txtTimKiem.Text.Trim();
 
-            if (string.IsNullOrEmpty(tuKhoa))
+            string url = "~/SanPham.aspx?tuKhoa=" + Server.UrlEncode(tuKhoa);
+
+            if (MaDMDangChon > 0)
             {
-                LoadSanPham();
-                return;
+                url += "&MaDM=" + MaDMDangChon;
             }
 
-            TimKiemSanPham(tuKhoa);
+            Response.Redirect(url);
         }
-    
     }
 }
