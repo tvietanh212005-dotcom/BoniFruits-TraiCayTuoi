@@ -11,6 +11,8 @@
     <siteMapNode url="~/Admin/QuanLyDanhMuc.aspx" title="Danh mục" description="Quản lý danh mục" />
     <siteMapNode url="~/Admin/QuanLyDonHang.aspx" title="Đơn hàng" description="Quản lý đơn hàng" />
     <siteMapNode url="~/Admin/QuanLyKhachHang.aspx" title="Khách hàng" description="Quản lý khách hàng" />
+    <siteMapNode url="~/Admin/QuanLyMaGiamGia.aspx" title="Mã giảm giá" description="Quản lý mã giảm giá" />
+    <siteMapNode url="~/Admin/QuanLyDanhGia.aspx" title="Đánh giá" description="Duyệt đánh giá sản phẩm" />
     <siteMapNode url="~/Admin/ThongKe.aspx" title="Thống kê" description="Thống kê doanh thu" />
   </siteMapNode>
 </siteMap>

@@ -31,7 +31,13 @@ namespace TraiCayTuoi
         {
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
-                string sql = "SELECT MaDM, TenDM FROM DanhMuc ORDER BY ThuTu, TenDM";
+                // Chỉ lấy danh mục ĐANG CÓ sản phẩm bán (danh mục trống không hiện ra trang chủ)
+                string sql = @"
+                    SELECT dm.MaDM, dm.TenDM
+                    FROM DanhMuc dm
+                    WHERE EXISTS (SELECT 1 FROM SanPham sp
+                                  WHERE sp.MaDM = dm.MaDM AND sp.TrangThai = 1)
+                    ORDER BY dm.ThuTu, dm.TenDM";
 
                 SqlDataAdapter da = new SqlDataAdapter(sql, conn);
                 DataTable dt = new DataTable();

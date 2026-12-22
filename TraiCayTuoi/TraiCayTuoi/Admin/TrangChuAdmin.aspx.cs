@@ -45,6 +45,23 @@ namespace TraiCayTuoi.Admin
                     "SELECT ISNULL(SUM(TongTien), 0) FROM DonHang WHERE TrangThai = N'Đã giao'"));
 
                 lblDoanhThu.Text = doanhThu.ToString("N0") + "đ";
+
+                // 5 đơn mới nhất
+                DataTable dtDon = new DataTable();
+                new SqlDataAdapter(new SqlCommand(@"
+                    SELECT TOP 5 MaDH, NgayDat, TenNguoiNhan, TongTien, TrangThai
+                    FROM DonHang ORDER BY NgayDat DESC", conn)).Fill(dtDon);
+                gvDonMoi.DataSource = dtDon;
+                gvDonMoi.DataBind();
+
+                // Sản phẩm đang bán nhưng sắp hết hàng
+                DataTable dtSapHet = new DataTable();
+                new SqlDataAdapter(new SqlCommand(@"
+                    SELECT MaSP, TenSP, SoLuong, DonVi
+                    FROM SanPham WHERE TrangThai = 1 AND SoLuong <= 10
+                    ORDER BY SoLuong", conn)).Fill(dtSapHet);
+                gvSapHet.DataSource = dtSapHet;
+                gvSapHet.DataBind();
             }
         }
 

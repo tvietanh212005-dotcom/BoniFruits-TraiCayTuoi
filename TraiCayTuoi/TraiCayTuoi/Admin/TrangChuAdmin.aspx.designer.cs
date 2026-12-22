@@ -12,5 +12,7 @@ namespace TraiCayTuoi.Admin
         protected global::System.Web.UI.WebControls.Label lblSoKhachHang;
         protected global::System.Web.UI.WebControls.Label lblDonChoXacNhan;
         protected global::System.Web.UI.WebControls.Label lblDoanhThu;
+        protected global::System.Web.UI.WebControls.GridView gvDonMoi;
+        protected global::System.Web.UI.WebControls.GridView gvSapHet;
     }
 }

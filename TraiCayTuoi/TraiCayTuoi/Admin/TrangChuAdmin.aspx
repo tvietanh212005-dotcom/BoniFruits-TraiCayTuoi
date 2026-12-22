@@ -25,6 +25,46 @@
         </div>
     </div>
 
+    <div class="admin-two-col">
+
+        <%-- ĐƠN MỚI NHẤT --%>
+        <div class="panel">
+            <h3 class="box-title">Đơn hàng mới nhất</h3>
+            <asp:GridView ID="gvDonMoi" runat="server" AutoGenerateColumns="false" CssClass="data-table" GridLines="None"
+                EmptyDataText="Chưa có đơn hàng.">
+                <Columns>
+                    <asp:HyperLinkField DataTextField="MaDH" DataTextFormatString="#{0}" HeaderText="Mã"
+                        DataNavigateUrlFields="MaDH" DataNavigateUrlFormatString="~/Admin/ChiTietDonHangAdmin.aspx?MaDH={0}" />
+                    <asp:BoundField DataField="NgayDat" HeaderText="Ngày" DataFormatString="{0:dd/MM HH:mm}" />
+                    <asp:BoundField DataField="TenNguoiNhan" HeaderText="Người nhận" />
+                    <asp:BoundField DataField="TongTien" HeaderText="Tổng" DataFormatString="{0:N0}đ" />
+                    <asp:TemplateField HeaderText="Trạng thái">
+                        <ItemTemplate>
+                            <span class='<%# TraiCayTuoi.Helpers.XuLyDonHang.CssTrangThai(Eval("TrangThai").ToString()) %>'><%# Eval("TrangThai") %></span>
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                </Columns>
+            </asp:GridView>
+        </div>
+
+        <%-- SẮP HẾT HÀNG --%>
+        <div class="panel">
+            <h3 class="box-title">Sản phẩm sắp hết hàng (≤ 10)</h3>
+            <asp:GridView ID="gvSapHet" runat="server" AutoGenerateColumns="false" CssClass="data-table" GridLines="None"
+                EmptyDataText="Không có sản phẩm nào sắp hết.">
+                <Columns>
+                    <asp:BoundField DataField="TenSP" HeaderText="Sản phẩm" />
+                    <asp:TemplateField HeaderText="Còn">
+                        <ItemTemplate><span class="stock-low"><%# Eval("SoLuong") %> <%# Eval("DonVi") %></span></ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:HyperLinkField Text="Nhập thêm" DataNavigateUrlFields="MaSP"
+                        DataNavigateUrlFormatString="~/Admin/SanPhamForm.aspx?MaSP={0}" />
+                </Columns>
+            </asp:GridView>
+        </div>
+
+    </div>
+
     <%-- THÔNG TIN ĐỒ ÁN --%>
     <div class="panel project-info">
         <h2>WEBSITE BÁN TRÁI CÂY BONI FRUITS</h2>
