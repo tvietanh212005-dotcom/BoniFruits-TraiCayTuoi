@@ -1,0 +1,17 @@
+CREATE TABLE ChiTietDonHang
+(
+    MaCTDH INT IDENTITY(1,1) PRIMARY KEY,
+    MaDH INT NOT NULL,
+    MaSP INT NOT NULL,
+    SoLuong INT NOT NULL,
+    DonGia DECIMAL(18,2) NOT NULL,
+
+    CONSTRAINT FK_ChiTietDonHang_DonHang
+    FOREIGN KEY (MaDH)
+    REFERENCES DonHang(MaDH),
+
+    CONSTRAINT FK_ChiTietDonHang_SanPham
+    FOREIGN KEY (MaSP)
+    REFERENCES SanPham(MaSP)
+);
+GO

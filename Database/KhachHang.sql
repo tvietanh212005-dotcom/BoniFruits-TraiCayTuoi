@@ -1,0 +1,10 @@
+CREATE TABLE KhachHang
+(
+    MaKH INT IDENTITY(1,1) PRIMARY KEY,
+    HoTen NVARCHAR(100) NOT NULL,
+    Email VARCHAR(100),
+    MatKhau VARCHAR(100),
+    SoDienThoai VARCHAR(20),
+    DiaChi NVARCHAR(255)
+);
+GO

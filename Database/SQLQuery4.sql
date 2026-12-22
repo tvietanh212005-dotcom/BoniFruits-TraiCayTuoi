@@ -1,0 +1,13 @@
+CREATE TABLE DonHang
+(
+    MaDH INT IDENTITY(1,1) PRIMARY KEY,
+    MaKH INT NOT NULL,
+    NgayDat DATETIME DEFAULT GETDATE(),
+    TongTien DECIMAL(18,2) NOT NULL,
+    TrangThai NVARCHAR(50) DEFAULT N'Chờ xác nhận',
+
+    CONSTRAINT FK_DonHang_KhachHang
+    FOREIGN KEY (MaKH)
+    REFERENCES KhachHang(MaKH)
+);
+GO
