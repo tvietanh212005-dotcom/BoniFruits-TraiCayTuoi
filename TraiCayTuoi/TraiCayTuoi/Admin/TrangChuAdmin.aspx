@@ -32,10 +32,10 @@
         <p><strong>Giáo viên hướng dẫn:</strong> Vũ Đình Thắng</p>
         <p><strong>Sinh viên thực hiện:</strong></p>
         <ul>
-            <li>Thành viên 1</li>
-            <li>Thành viên 2</li>
-            <li>Thành viên 3</li>
-            <li>Thành viên 4</li>
+            <li>Trần Việt Anh</li>
+            <li>Nguyễn Bích Ngọc</li>
+            <li>Nguyễn Duy Hoàng Phúc</li>
+            <li>Nông Văn Trường</li>
         </ul>
     </div>
 

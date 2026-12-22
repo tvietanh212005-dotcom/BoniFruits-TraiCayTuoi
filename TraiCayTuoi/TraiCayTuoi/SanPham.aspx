@@ -33,6 +33,12 @@
             </asp:Repeater>
         </div>
 
+        <%-- THÔNG BÁO ĐÃ THÊM VÀO GIỎ --%>
+        <asp:Panel ID="pnlDaThem" runat="server" CssClass="alert alert-success" Visible="false">
+            <asp:Label ID="lblDaThem" runat="server" />
+            <asp:HyperLink ID="lnkXemGio" runat="server" NavigateUrl="~/GioHang.aspx">Xem giỏ hàng →</asp:HyperLink>
+        </asp:Panel>
+
         <%-- SỐ KẾT QUẢ --%>
         <div class="result-info">
             <asp:Label ID="lblKetQua" runat="server" />
@@ -41,7 +47,7 @@
         <%-- DANH SÁCH SẢN PHẨM --%>
         <div class="products">
 
-            <asp:Repeater ID="rptSanPham" runat="server">
+            <asp:Repeater ID="rptSanPham" runat="server" OnItemCommand="rptSanPham_ItemCommand">
                 <ItemTemplate>
 
                     <div class="product">
@@ -77,9 +83,14 @@
                                     : "Hết hàng" %>
                         </div>
 
-                        <a href='<%# "ChiTietSanPham.aspx?MaSP=" + Eval("MaSP") %>' class="btn">
-                            Xem sản phẩm
-                        </a>
+                        <div class="product-buttons">
+                            <a href='<%# "ChiTietSanPham.aspx?MaSP=" + Eval("MaSP") %>' class="btn btn-light">Xem</a>
+
+                            <%-- Thêm nhanh 1 đơn vị vào giỏ: xử lý trong rptSanPham_ItemCommand --%>
+                            <asp:LinkButton ID="btnThemNhanh" runat="server" CssClass="btn"
+                                CommandName="ThemGio" CommandArgument='<%# Eval("MaSP") %>'
+                                Visible='<%# Convert.ToInt32(Eval("SoLuong")) > 0 %>'>+ Giỏ hàng</asp:LinkButton>
+                        </div>
 
                     </div>
 
