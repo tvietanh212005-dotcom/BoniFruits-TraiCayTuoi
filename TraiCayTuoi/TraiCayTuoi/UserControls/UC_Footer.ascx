@@ -1,4 +1,4 @@
-<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="UC_Footer.ascx.cs" Inherits="TraiCayTuoi.UserControls.UC_Footer" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="UC_Footer.ascx.cs" Inherits="TraiCayTuoi.UserControls.UC_Footer" %>
 
 <%-- UC_Footer: phần chân trang dùng chung, nhúng trong Site.Master --%>
 

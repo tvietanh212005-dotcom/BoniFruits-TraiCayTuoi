@@ -1,4 +1,4 @@
-<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="UC_Header.ascx.cs" Inherits="TraiCayTuoi.UserControls.UC_Header" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="UC_Header.ascx.cs" Inherits="TraiCayTuoi.UserControls.UC_Header" %>
 
 <%-- =====================================================================
      UC_Header: phần đầu trang dùng chung (logo + menu + tài khoản)

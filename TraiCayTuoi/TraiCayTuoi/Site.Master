@@ -1,4 +1,4 @@
-<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="TraiCayTuoi.SiteMaster" %>
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="TraiCayTuoi.SiteMaster" %>
 
 <%-- Đăng ký 2 User Control dùng chung: phần đầu trang và chân trang --%>
 <%@ Register Src="~/UserControls/UC_Header.ascx" TagPrefix="uc" TagName="Header" %>

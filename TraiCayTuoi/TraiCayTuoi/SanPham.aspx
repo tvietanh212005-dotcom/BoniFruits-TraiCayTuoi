@@ -1,4 +1,4 @@
-<%@ Page Title="Sản phẩm" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true"
+﻿<%@ Page Title="Sản phẩm" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true"
     CodeBehind="SanPham.aspx.cs" Inherits="TraiCayTuoi.SanPham" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
