@@ -1,0 +1,109 @@
+﻿using System;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Web.UI.WebControls;
+
+namespace TraiCayTuoi.UserControls
+{
+    public partial class UC_Header : System.Web.UI.UserControl
+    {
+        string connectionString =
+            ConfigurationManager.ConnectionStrings["TraiCayTuoi"].ConnectionString;
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack)
+            {
+                LoadDanhMuc();
+            }
+
+            HienThiTaiKhoan();
+            DanhDauMenuDangChon();
+        }
+
+
+        // =========================================
+        // DANH MỤC TRONG MENU XỔ XUỐNG
+        // =========================================
+
+        private void LoadDanhMuc()
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string sql = "SELECT MaDM, TenDM FROM DanhMuc ORDER BY ThuTu, TenDM";
+
+                SqlDataAdapter da = new SqlDataAdapter(sql, conn);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+
+                rptDanhMuc.DataSource = dt;
+                rptDanhMuc.DataBind();
+            }
+        }
+
+
+        // =========================================
+        // HIỂN THỊ TÀI KHOẢN THEO SESSION
+        //   Session["MaKH"], Session["HoTen"], Session["Quyen"]
+        //   được gán khi đăng nhập thành công (trang DangNhap.aspx)
+        // =========================================
+
+        private void HienThiTaiKhoan()
+        {
+            bool daDangNhap = Session["MaKH"] != null;
+
+            pnlChuaDangNhap.Visible = !daDangNhap;
+            pnlDaDangNhap.Visible = daDangNhap;
+
+            if (daDangNhap)
+            {
+                lblHoTen.Text = Server.HtmlEncode(Convert.ToString(Session["HoTen"]));
+
+                // Quyen = 0 là admin -> hiện thêm link vào trang quản trị
+                lnkQuanTri.Visible = Convert.ToInt32(Session["Quyen"]) == 0;
+            }
+        }
+
+
+        // =========================================
+        // TÔ SÁNG MỤC MENU CỦA TRANG ĐANG XEM
+        // =========================================
+
+        private void DanhDauMenuDangChon()
+        {
+            // Ví dụ: "~/SanPham.aspx" -> "sanpham.aspx"
+            string trangHienTai = System.IO.Path
+                .GetFileName(Page.AppRelativeVirtualPath)
+                .ToLower();
+
+            HyperLink[] dsMenu = { lnkTrangChu, lnkSanPham, lnkGioHang, lnkDonHang };
+
+            foreach (HyperLink link in dsMenu)
+            {
+                string trangCuaLink = System.IO.Path
+                    .GetFileName(link.NavigateUrl)
+                    .ToLower();
+
+                bool laTrangHienTai =
+                    trangCuaLink == trangHienTai ||
+                    (trangCuaLink == "sanpham.aspx" && trangHienTai == "chitietsanpham.aspx");
+
+                link.CssClass = laTrangHienTai ? "active" : "";
+            }
+        }
+
+
+        // =========================================
+        // ĐĂNG XUẤT
+        // =========================================
+
+        protected void btnDangXuat_Click(object sender, EventArgs e)
+        {
+            Session.Clear();     // xóa toàn bộ thông tin đăng nhập (và giỏ hàng)
+            Session.Abandon();   // hủy phiên làm việc
+
+            Response.Redirect("~/TrangChu.aspx");
+        }
+    }
+}

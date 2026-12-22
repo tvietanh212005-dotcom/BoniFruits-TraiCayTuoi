@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Sơ đồ trang của KHU VỰC QUẢN TRỊ.
+  Admin.Master dùng SiteMapDataSource đọc file này để tạo menu bên trái (asp:Menu).
+  Thêm trang quản trị mới: chỉ cần thêm 1 dòng siteMapNode ở đây.
+-->
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0">
+  <siteMapNode title="Quản trị" description="Khu vực quản trị">
+    <siteMapNode url="~/Admin/TrangChuAdmin.aspx" title="Tổng quan" description="Trang chủ quản trị" />
+    <siteMapNode url="~/Admin/QuanLySanPham.aspx" title="Sản phẩm" description="Quản lý sản phẩm" />
+    <siteMapNode url="~/Admin/QuanLyDanhMuc.aspx" title="Danh mục" description="Quản lý danh mục" />
+    <siteMapNode url="~/Admin/QuanLyDonHang.aspx" title="Đơn hàng" description="Quản lý đơn hàng" />
+    <siteMapNode url="~/Admin/QuanLyKhachHang.aspx" title="Khách hàng" description="Quản lý khách hàng" />
+    <siteMapNode url="~/Admin/ThongKe.aspx" title="Thống kê" description="Thống kê doanh thu" />
+  </siteMapNode>
+</siteMap>
