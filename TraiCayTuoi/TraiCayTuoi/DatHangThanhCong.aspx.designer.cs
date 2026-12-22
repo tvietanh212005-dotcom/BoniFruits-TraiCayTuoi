@@ -13,6 +13,7 @@ namespace TraiCayTuoi
         protected global::System.Web.UI.WebControls.Label lblPhuongThuc;
         protected global::System.Web.UI.WebControls.Label lblTrangThai;
         protected global::System.Web.UI.WebControls.Panel pnlChuyenKhoan;
+        protected global::System.Web.UI.WebControls.Image imgQR;
         protected global::System.Web.UI.WebControls.Label lblNganHang;
         protected global::System.Web.UI.WebControls.Label lblSoTaiKhoan;
         protected global::System.Web.UI.WebControls.Label lblChuTaiKhoan;

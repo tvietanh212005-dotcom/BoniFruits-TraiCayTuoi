@@ -20,6 +20,7 @@ namespace TraiCayTuoi
         protected global::System.Web.UI.WebControls.TextBox txtGhiChu;
         protected global::System.Web.UI.WebControls.RadioButtonList rblThanhToan;
         protected global::System.Web.UI.WebControls.Panel pnlChuyenKhoan;
+        protected global::System.Web.UI.WebControls.Image imgQR;
         protected global::System.Web.UI.WebControls.Label lblNganHang;
         protected global::System.Web.UI.WebControls.Label lblSoTaiKhoan;
         protected global::System.Web.UI.WebControls.Label lblChuTaiKhoan;

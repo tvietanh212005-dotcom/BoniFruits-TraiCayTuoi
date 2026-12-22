@@ -68,12 +68,18 @@
                 </asp:RadioButtonList>
 
                 <asp:Panel ID="pnlChuyenKhoan" runat="server" CssClass="bank-box" Visible="false">
-                    <p>Sau khi đặt hàng, quý khách chuyển khoản theo thông tin dưới đây.
-                       Cửa hàng xác nhận đã nhận tiền rồi mới giao hàng.</p>
-                    <p>Ngân hàng: <strong><asp:Label ID="lblNganHang" runat="server" /></strong></p>
-                    <p>Số tài khoản: <strong><asp:Label ID="lblSoTaiKhoan" runat="server" /></strong></p>
-                    <p>Chủ tài khoản: <strong><asp:Label ID="lblChuTaiKhoan" runat="server" /></strong></p>
-                    <p>Nội dung chuyển khoản: <strong>BONI + mã đơn hàng</strong> (hiện sau khi đặt hàng)</p>
+                    <div class="bank-flex">
+                        <asp:Image ID="imgQR" runat="server" CssClass="qr-image"
+                            ImageUrl="~/Images/qr-chuyen-khoan.png" AlternateText="Mã QR chuyển khoản" />
+                        <div>
+                            <p>Sau khi đặt hàng, quý khách quét mã QR hoặc chuyển khoản theo thông tin dưới đây.
+                               Cửa hàng xác nhận đã nhận tiền rồi mới giao hàng.</p>
+                            <p>Ngân hàng: <strong><asp:Label ID="lblNganHang" runat="server" /></strong></p>
+                            <p>Số tài khoản: <strong><asp:Label ID="lblSoTaiKhoan" runat="server" /></strong></p>
+                            <p>Chủ tài khoản: <strong><asp:Label ID="lblChuTaiKhoan" runat="server" /></strong></p>
+                            <p>Nội dung chuyển khoản: <strong>BONI + mã đơn hàng</strong> (hiện sau khi đặt hàng)</p>
+                        </div>
+                    </div>
                 </asp:Panel>
             </div>
 

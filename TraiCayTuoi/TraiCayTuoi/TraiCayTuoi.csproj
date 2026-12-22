@@ -121,6 +121,7 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Images\banner.jpg" />
+    <Content Include="Images\qr-chuyen-khoan.png" />
     <Content Include="Images\buoi-da-xanh.jpg" />
     <Content Include="Images\cam-nam-phi.jpg" />
     <Content Include="Images\cam-uc.jpg" />

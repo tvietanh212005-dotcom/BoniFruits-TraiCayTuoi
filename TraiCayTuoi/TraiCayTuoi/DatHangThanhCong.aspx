@@ -16,11 +16,18 @@
         <%-- Chỉ hiện khi khách chọn chuyển khoản --%>
         <asp:Panel ID="pnlChuyenKhoan" runat="server" CssClass="bank-box" Visible="false">
             <p><strong>Vui lòng chuyển khoản để cửa hàng xử lý đơn:</strong></p>
-            <p>Ngân hàng: <strong><asp:Label ID="lblNganHang" runat="server" /></strong></p>
-            <p>Số tài khoản: <strong><asp:Label ID="lblSoTaiKhoan" runat="server" /></strong></p>
-            <p>Chủ tài khoản: <strong><asp:Label ID="lblChuTaiKhoan" runat="server" /></strong></p>
-            <p>Số tiền: <strong><asp:Label ID="lblSoTienCK" runat="server" /></strong></p>
-            <p>Nội dung: <strong><asp:Label ID="lblNoiDungCK" runat="server" /></strong></p>
+            <div class="bank-flex">
+                <asp:Image ID="imgQR" runat="server" CssClass="qr-image"
+                    ImageUrl="~/Images/qr-chuyen-khoan.png" AlternateText="Mã QR chuyển khoản" />
+                <div>
+                    <p>Ngân hàng: <strong><asp:Label ID="lblNganHang" runat="server" /></strong></p>
+                    <p>Số tài khoản: <strong><asp:Label ID="lblSoTaiKhoan" runat="server" /></strong></p>
+                    <p>Chủ tài khoản: <strong><asp:Label ID="lblChuTaiKhoan" runat="server" /></strong></p>
+                    <p>Số tiền: <strong><asp:Label ID="lblSoTienCK" runat="server" /></strong></p>
+                    <p>Nội dung: <strong><asp:Label ID="lblNoiDungCK" runat="server" /></strong></p>
+                </div>
+            </div>
+            <p class="muted">Quét mã xong, quý khách nhập đúng số tiền và nội dung ở trên để cửa hàng đối chiếu.</p>
         </asp:Panel>
 
         <div class="btn-row">
