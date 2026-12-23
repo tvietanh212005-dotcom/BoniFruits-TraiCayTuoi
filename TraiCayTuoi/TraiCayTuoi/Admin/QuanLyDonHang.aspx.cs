@@ -22,6 +22,15 @@ namespace TraiCayTuoi.Admin
                     ddlTrangThai.SelectedValue = tt;
                 }
 
+                // Vừa xóa một đơn đã hủy ở trang chi tiết (?xoa=MaDH)
+                int maXoa;
+                if (int.TryParse(Request.QueryString["xoa"], out maXoa))
+                {
+                    lblThongBao.Visible = true;
+                    lblThongBao.CssClass = "alert alert-success";
+                    lblThongBao.Text = "Đã xóa đơn #" + maXoa + ".";
+                }
+
                 LoadDemTrangThai();
                 LoadDonHang();
             }

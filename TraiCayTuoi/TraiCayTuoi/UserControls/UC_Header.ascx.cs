@@ -80,8 +80,8 @@ namespace TraiCayTuoi.UserControls
             {
                 lblHoTen.Text = Server.HtmlEncode(Convert.ToString(Session["HoTen"]));
 
-                // Quyen = 0 là admin -> hiện thêm link vào trang quản trị
-                lnkQuanTri.Visible = Convert.ToInt32(Session["Quyen"]) == 0;
+                // Quản trị viên (0) và nhân viên (2) -> hiện thêm link vào trang quản trị
+                lnkQuanTri.Visible = PhanQuyen.VaoDuocKhuQuanTri(Convert.ToInt32(Session["Quyen"]));
             }
         }
 

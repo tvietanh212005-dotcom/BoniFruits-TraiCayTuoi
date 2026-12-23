@@ -12,7 +12,7 @@
         <h1>Thống kê doanh thu</h1>
     </div>
 
-    <asp:Label ID="lblThongBao" runat="server" Visible="false" />
+    <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" />
 
     <%-- CHỌN KHOẢNG THỜI GIAN --%>
     <asp:Panel ID="pnlLoc" runat="server" CssClass="admin-filter panel" DefaultButton="btnXem">
@@ -57,17 +57,32 @@
 
     <div class="admin-two-col">
 
-        <%-- BẢNG THEO KỲ --%>
-        <div class="panel">
-            <h3 class="box-title">Chi tiết theo kỳ</h3>
-            <asp:GridView ID="gvTheoKy" runat="server" AutoGenerateColumns="false" CssClass="data-table" GridLines="None"
-                EmptyDataText="Không có dữ liệu.">
-                <Columns>
-                    <asp:BoundField DataField="Ky" HeaderText="Kỳ" />
-                    <asp:BoundField DataField="SoDon" HeaderText="Số đơn" />
-                    <asp:BoundField DataField="DoanhThu" HeaderText="Doanh thu" DataFormatString="{0:N0}đ" />
-                </Columns>
-            </asp:GridView>
+        <div>
+            <%-- BẢNG THEO KỲ --%>
+            <div class="panel">
+                <h3 class="box-title">Chi tiết theo kỳ</h3>
+                <asp:GridView ID="gvTheoKy" runat="server" AutoGenerateColumns="false" CssClass="data-table" GridLines="None"
+                    EmptyDataText="Không có dữ liệu.">
+                    <Columns>
+                        <asp:BoundField DataField="Ky" HeaderText="Kỳ" />
+                        <asp:BoundField DataField="SoDon" HeaderText="Số đơn" />
+                        <asp:BoundField DataField="DoanhThu" HeaderText="Doanh thu" DataFormatString="{0:N0}đ" />
+                    </Columns>
+                </asp:GridView>
+            </div>
+
+            <%-- THEO TRẠNG THÁI --%>
+            <div class="panel">
+                <h3 class="box-title">Đơn hàng theo trạng thái</h3>
+                <asp:GridView ID="gvTrangThai" runat="server" AutoGenerateColumns="false" CssClass="data-table" GridLines="None"
+                    EmptyDataText="Không có đơn nào.">
+                    <Columns>
+                        <asp:BoundField DataField="TrangThai" HeaderText="Trạng thái" />
+                        <asp:BoundField DataField="SoDon" HeaderText="Số đơn" />
+                        <asp:BoundField DataField="TongTien" HeaderText="Tổng giá trị" DataFormatString="{0:N0}đ" />
+                    </Columns>
+                </asp:GridView>
+            </div>
         </div>
 
         <div>
@@ -104,19 +119,6 @@
                     </Columns>
                 </asp:GridView>
                 <p class="muted">Tiền hàng = số lượng × đơn giá, chưa tính phí giao và mã giảm giá.</p>
-            </div>
-
-            <%-- THEO TRẠNG THÁI --%>
-            <div class="panel">
-                <h3 class="box-title">Đơn hàng theo trạng thái</h3>
-                <asp:GridView ID="gvTrangThai" runat="server" AutoGenerateColumns="false" CssClass="data-table" GridLines="None"
-                    EmptyDataText="Không có đơn nào.">
-                    <Columns>
-                        <asp:BoundField DataField="TrangThai" HeaderText="Trạng thái" />
-                        <asp:BoundField DataField="SoDon" HeaderText="Số đơn" />
-                        <asp:BoundField DataField="TongTien" HeaderText="Tổng giá trị" DataFormatString="{0:N0}đ" />
-                    </Columns>
-                </asp:GridView>
             </div>
         </div>
 

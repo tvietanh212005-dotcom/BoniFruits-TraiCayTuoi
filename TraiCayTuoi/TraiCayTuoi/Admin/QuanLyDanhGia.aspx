@@ -5,7 +5,7 @@
 
     <h1>Đánh giá sản phẩm</h1>
 
-    <asp:Label ID="lblThongBao" runat="server" Visible="false" />
+    <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" />
 
     <asp:Panel ID="pnlLoc" runat="server" CssClass="admin-filter panel" DefaultButton="btnLoc">
         <asp:DropDownList ID="ddlSoSao" runat="server" CssClass="form-control">

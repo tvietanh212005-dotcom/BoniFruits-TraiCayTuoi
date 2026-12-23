@@ -122,6 +122,15 @@
     <Content Include="Global.asax" />
     <Content Include="Images\banner.jpg" />
     <Content Include="Images\qr-chuyen-khoan.png" />
+    <Content Include="Images\fruitbox-4o-qua-tang.jpg" />
+    <Content Include="Images\fruitbox-4o-doraemon.jpg" />
+    <Content Include="Images\fruitbox-4o-xoai-dua-hau.jpg" />
+    <Content Include="Images\fruitbox-4o-le-dua-vang.jpg" />
+    <Content Include="Images\fruitbox-buoi-do.jpg" />
+    <Content Include="Images\fruitbox-9o-qua-tang.jpg" />
+    <Content Include="Images\khay-trai-cay-mix.jpg" />
+    <Content Include="Images\fruitbox-9o.jpg" />
+    <Content Include="Images\fruitbox-4o-thanh-long.jpg" />
     <Content Include="Images\buoi-da-xanh.jpg" />
     <Content Include="Images\cam-nam-phi.jpg" />
     <Content Include="Images\cam-uc.jpg" />
@@ -232,6 +241,7 @@
     <Content Include="Admin\QuanLyMaGiamGia.aspx" />
     <Content Include="Admin\QuanLyDanhGia.aspx" />
     <Content Include="Admin\ThongKe.aspx" />
+    <Content Include="Admin\QuanLyTaiKhoan.aspx" />
     <Content Include="GioHang.aspx" />
     <Content Include="ThanhToan.aspx" />
     <Content Include="DatHangThanhCong.aspx" />
@@ -355,6 +365,7 @@
       <DependentUpon>TaiKhoan.aspx</DependentUpon>
     </Compile>
     <Compile Include="Helpers\GioHang.cs" />
+    <Compile Include="Helpers\PhanQuyen.cs" />
     <Compile Include="Helpers\QuyTacDonHang.cs" />
     <Compile Include="Helpers\TaiKhoan.cs" />
     <Compile Include="Models\GioHangItem.cs" />
@@ -420,6 +431,13 @@
     </Compile>
     <Compile Include="Admin\ThongKe.aspx.designer.cs">
       <DependentUpon>ThongKe.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\QuanLyTaiKhoan.aspx.cs">
+      <DependentUpon>QuanLyTaiKhoan.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\QuanLyTaiKhoan.aspx.designer.cs">
+      <DependentUpon>QuanLyTaiKhoan.aspx</DependentUpon>
     </Compile>
     <Compile Include="Helpers\XuLyDonHang.cs" />
     <Compile Include="UserControls\UC_Header.ascx.cs">

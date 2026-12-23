@@ -29,7 +29,12 @@ namespace TraiCayTuoi
                 // Bị chuyển sang đây vì chưa đăng nhập / không đủ quyền
                 else if (Request.QueryString["loi"] == "quyen")
                 {
-                    HienThongBao("Bạn cần đăng nhập bằng tài khoản quản trị để vào trang này.", false);
+                    HienThongBao("Bạn cần đăng nhập bằng tài khoản quản trị hoặc nhân viên để vào trang này.", false);
+                }
+                // Đang dùng khu quản trị thì bị khóa tài khoản / bị đổi quyền
+                else if (Request.QueryString["loi"] == "khoa")
+                {
+                    HienThongBao("Tài khoản của bạn đã bị khóa hoặc thay đổi quyền. Vui lòng liên hệ quản trị viên.", false);
                 }
                 else if (Request.QueryString["ReturnUrl"] != null)
                 {
@@ -125,7 +130,7 @@ namespace TraiCayTuoi
 
 
         // =========================================
-        // PHÂN QUYỀN: admin -> trang quản trị, khách -> trang trước đó / trang chủ
+        // PHÂN QUYỀN: quản trị viên / nhân viên -> trang quản trị, khách -> trang trước đó / trang chủ
         // =========================================
 
         private void ChuyenTrangSauDangNhap()
@@ -143,15 +148,15 @@ namespace TraiCayTuoi
             {
                 bool laTrangAdmin = returnUrl.ToLower().Contains("/admin/");
 
-                // Khách hàng không được quay về trang admin
-                if (!laTrangAdmin || quyen == 0)
+                // Chỉ quản trị viên / nhân viên mới được quay về trang admin
+                if (!laTrangAdmin || PhanQuyen.VaoDuocKhuQuanTri(quyen))
                 {
                     Response.Redirect(returnUrl);
                     return;
                 }
             }
 
-            if (quyen == 0)
+            if (PhanQuyen.VaoDuocKhuQuanTri(quyen))
             {
                 Response.Redirect("~/Admin/TrangChuAdmin.aspx");
             }

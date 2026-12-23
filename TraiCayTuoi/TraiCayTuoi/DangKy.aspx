@@ -14,7 +14,7 @@
             HeaderText="Vui lòng kiểm tra lại:"
             ValidationGroup="DangKy" />
 
-        <asp:Label ID="lblThongBao" runat="server" Visible="false" />
+        <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" />
 
         <%-- HỌ TÊN --%>
         <div class="form-group">

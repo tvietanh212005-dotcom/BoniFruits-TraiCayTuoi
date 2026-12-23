@@ -40,7 +40,7 @@
             </asp:HyperLink>
 
             <div class="admin-user">
-                <span>👤 <asp:Label ID="lblHoTen" runat="server" /></span>
+                <span>👤 <asp:Label ID="lblHoTen" runat="server" /> <asp:Label ID="lblVaiTro" runat="server" CssClass="role-tag" /></span>
                 <asp:HyperLink ID="lnkXemWeb" runat="server" NavigateUrl="~/TrangChu.aspx" Target="_blank">Xem trang bán hàng</asp:HyperLink>
                 <asp:LinkButton ID="btnDangXuat" runat="server" CausesValidation="false" OnClick="btnDangXuat_Click">Đăng xuất</asp:LinkButton>
             </div>
@@ -60,7 +60,8 @@
                     RenderingMode="List"
                     IncludeStyleBlock="false"
                     CssClass="admin-menu"
-                    StaticSelectedStyle-CssClass="selected" />
+                    StaticSelectedStyle-CssClass="selected"
+                    OnMenuItemDataBound="mnuAdmin_MenuItemDataBound" />
             </div>
 
             <%-- NỘI DUNG CỦA TỪNG TRANG QUẢN TRỊ --%>

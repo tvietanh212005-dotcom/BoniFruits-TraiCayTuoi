@@ -904,6 +904,14 @@ textarea.form-control {
     font-size: 15px;
 }
 
+.role-tag {
+    font-size: 12px;
+    background-color: rgba(255, 255, 255, 0.18);
+    padding: 3px 8px;
+    border-radius: 10px;
+    margin-left: 4px;
+}
+
 .admin-topbar .admin-user a {
     color: #ffffff;
     text-decoration: none;
@@ -1008,20 +1016,6 @@ textarea.form-control {
     padding: 25px 30px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
     margin-bottom: 25px;
-}
-
-.project-info {
-    text-align: center;
-    line-height: 2;
-}
-
-.project-info h2 {
-    font-size: 24px;
-    margin-bottom: 6px;
-}
-
-.project-info ul {
-    list-style: none;
 }
 
 @media (max-width: 1000px) {

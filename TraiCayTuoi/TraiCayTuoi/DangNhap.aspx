@@ -9,7 +9,7 @@
         <h1>Đăng nhập</h1>
         <p class="sub">Chào mừng bạn quay lại BONI FRUITS</p>
 
-        <asp:Label ID="lblThongBao" runat="server" Visible="false" />
+        <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" />
 
         <%-- EMAIL --%>
         <div class="form-group">

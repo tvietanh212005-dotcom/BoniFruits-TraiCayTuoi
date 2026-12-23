@@ -2,6 +2,7 @@
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using TraiCayTuoi.Helpers;
 
 namespace TraiCayTuoi.Admin
 {
@@ -15,6 +16,14 @@ namespace TraiCayTuoi.Admin
             // Không cần kiểm tra quyền ở đây: Admin.Master đã chặn từ Page_Init
             if (!IsPostBack)
             {
+                // Admin.Master chuyển về đây khi nhân viên mở trang chỉ dành cho quản trị viên
+                if (Request.QueryString["loi"] == "quyen")
+                {
+                    lblThongBao.Visible = true;
+                    lblThongBao.CssClass = "alert alert-error";
+                    lblThongBao.Text = "Trang đó chỉ dành cho quản trị viên.";
+                }
+
                 LoadSoLieu();
             }
         }
@@ -40,11 +49,22 @@ namespace TraiCayTuoi.Admin
                 lblDonChoXacNhan.Text = LayMotGiaTri(conn,
                     "SELECT COUNT(*) FROM DonHang WHERE TrangThai = N'Chờ xác nhận'").ToString();
 
-                // ISNULL: chưa có đơn nào thì SUM trả về NULL -> đổi thành 0
-                decimal doanhThu = Convert.ToDecimal(LayMotGiaTri(conn,
-                    "SELECT ISNULL(SUM(TongTien), 0) FROM DonHang WHERE TrangThai = N'Đã giao'"));
+                if (PhanQuyen.LaQuanTri())
+                {
+                    // ISNULL: chưa có đơn nào thì SUM trả về NULL -> đổi thành 0
+                    decimal doanhThu = Convert.ToDecimal(LayMotGiaTri(conn,
+                        "SELECT ISNULL(SUM(TongTien), 0) FROM DonHang WHERE TrangThai = N'Đã giao'"));
 
-                lblDoanhThu.Text = doanhThu.ToString("N0") + "đ";
+                    lblDoanhThu.Text = doanhThu.ToString("N0") + "đ";
+                }
+                else
+                {
+                    // Nhân viên không xem doanh thu
+                    lblTieuDeO4.Text = "Đơn đang giao";
+                    lblDoanhThu.CssClass = "";
+                    lblDoanhThu.Text = LayMotGiaTri(conn,
+                        "SELECT COUNT(*) FROM DonHang WHERE TrangThai = N'Đang giao'").ToString();
+                }
 
                 // 5 đơn mới nhất
                 DataTable dtDon = new DataTable();

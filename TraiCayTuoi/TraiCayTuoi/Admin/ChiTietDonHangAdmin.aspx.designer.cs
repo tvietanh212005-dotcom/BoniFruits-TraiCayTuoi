@@ -16,6 +16,11 @@ namespace TraiCayTuoi.Admin
         protected global::System.Web.UI.WebControls.Button btnDaGiao;
         protected global::System.Web.UI.WebControls.Button btnHuy;
         protected global::System.Web.UI.WebControls.Button btnDaThanhToan;
+
+        /// <summary>
+        /// btnXoaDon control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Button btnXoaDon;
         protected global::System.Web.UI.WebControls.Label lblKetThuc;
         protected global::System.Web.UI.WebControls.GridView gvChiTiet;
         protected global::System.Web.UI.WebControls.Label lblNguoiNhan;

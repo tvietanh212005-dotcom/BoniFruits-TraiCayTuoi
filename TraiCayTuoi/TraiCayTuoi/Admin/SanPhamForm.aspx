@@ -8,7 +8,7 @@
         <asp:HyperLink ID="lnkQuayLai" runat="server" NavigateUrl="~/Admin/QuanLySanPham.aspx">← Danh sách sản phẩm</asp:HyperLink>
     </div>
 
-    <asp:Label ID="lblThongBao" runat="server" Visible="false" />
+    <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" />
 
     <asp:ValidationSummary ID="vsSanPham" runat="server" CssClass="validation-summary"
         HeaderText="Vui lòng kiểm tra lại:" ValidationGroup="SanPham" />
@@ -55,6 +55,7 @@
                         <asp:ListItem>kg</asp:ListItem>
                         <asp:ListItem>quả</asp:ListItem>
                         <asp:ListItem>hộp</asp:ListItem>
+                        <asp:ListItem>khay</asp:ListItem>
                         <asp:ListItem>giỏ</asp:ListItem>
                         <asp:ListItem>tráp</asp:ListItem>
                         <asp:ListItem>set</asp:ListItem>

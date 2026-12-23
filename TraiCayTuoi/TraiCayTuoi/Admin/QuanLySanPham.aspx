@@ -8,7 +8,7 @@
         <asp:HyperLink ID="lnkThem" runat="server" NavigateUrl="~/Admin/SanPhamForm.aspx" CssClass="btn">+ Thêm sản phẩm</asp:HyperLink>
     </div>
 
-    <asp:Label ID="lblThongBao" runat="server" Visible="false" />
+    <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" />
 
     <%-- BỘ LỌC --%>
     <asp:Panel ID="pnlLoc" runat="server" CssClass="admin-filter panel" DefaultButton="btnLoc">

@@ -9,7 +9,7 @@
             <asp:HyperLink ID="lnkDonHang" runat="server" NavigateUrl="~/DonHang.aspx">← Đơn hàng của tôi</asp:HyperLink>
         </div>
 
-        <asp:Label ID="lblThongBao" runat="server" Visible="false" />
+        <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" />
 
         <div class="order-head">
             <h1>Đơn hàng #<asp:Label ID="lblMaDH" runat="server" /></h1>

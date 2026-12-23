@@ -9,7 +9,7 @@
             <h1>Giỏ hàng</h1>
         </div>
 
-        <asp:Label ID="lblThongBao" runat="server" Visible="false" />
+        <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" />
 
         <%-- GIỎ HÀNG TRỐNG --%>
         <asp:Panel ID="pnlTrong" runat="server" CssClass="empty-message" Visible="false">

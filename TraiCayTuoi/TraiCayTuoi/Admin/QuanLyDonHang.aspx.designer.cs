@@ -8,6 +8,11 @@ namespace TraiCayTuoi.Admin
 {
     public partial class QuanLyDonHang
     {
+
+        /// <summary>
+        /// lblThongBao control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Label lblThongBao;
         protected global::System.Web.UI.WebControls.Repeater rptDemTrangThai;
         protected global::System.Web.UI.WebControls.Panel pnlLoc;
         protected global::System.Web.UI.WebControls.TextBox txtTimKiem;

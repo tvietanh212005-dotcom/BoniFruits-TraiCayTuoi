@@ -83,7 +83,7 @@
                     OnClick="btnThemGioHang_Click" />
 
                 <asp:Panel ID="pnlDaThem" runat="server" CssClass="alert alert-success" Visible="false">
-                    <asp:Label ID="lblThongBao" runat="server" />
+                    <asp:Label ID="lblThongBao" runat="server" EnableViewState="false" />
                     <asp:HyperLink ID="lnkXemGio" runat="server" NavigateUrl="~/GioHang.aspx">Xem giỏ hàng →</asp:HyperLink>
                 </asp:Panel>
 

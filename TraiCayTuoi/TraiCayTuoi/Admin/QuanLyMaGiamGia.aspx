@@ -5,7 +5,7 @@
 
     <h1>Mã giảm giá</h1>
 
-    <asp:Label ID="lblThongBao" runat="server" Visible="false" />
+    <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" />
 
     <%-- FORM THÊM / SỬA --%>
     <div class="panel">

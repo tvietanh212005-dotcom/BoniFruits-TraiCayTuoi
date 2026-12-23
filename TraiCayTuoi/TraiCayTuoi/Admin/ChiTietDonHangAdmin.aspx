@@ -8,7 +8,7 @@
         <asp:HyperLink ID="lnkQuayLai" runat="server" NavigateUrl="~/Admin/QuanLyDonHang.aspx">← Danh sách đơn hàng</asp:HyperLink>
     </div>
 
-    <asp:Label ID="lblThongBao" runat="server" Visible="false" />
+    <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" />
 
     <%-- NÚT XỬ LÝ: chỉ hiện những bước được phép theo trạng thái hiện tại --%>
     <div class="panel action-bar">
@@ -23,6 +23,10 @@
             OnClientClick="return confirm('Hủy đơn này? Tồn kho sẽ được cộng lại.');" />
         <asp:Button ID="btnDaThanhToan" runat="server" Text="Xác nhận đã nhận tiền chuyển khoản" CssClass="btn btn-light"
             OnClick="btnDaThanhToan_Click" />
+        <%-- Chỉ quản trị viên, chỉ đơn đã hủy (đơn đã giao là doanh thu, không được xóa) --%>
+        <asp:Button ID="btnXoaDon" runat="server" Text="Xóa vĩnh viễn đơn này" CssClass="btn btn-danger"
+            OnClick="btnXoaDon_Click"
+            OnClientClick="return confirm('Xóa vĩnh viễn đơn đã hủy này? Không thể khôi phục và đơn sẽ không còn trong thống kê.');" />
         <asp:Label ID="lblKetThuc" runat="server" CssClass="muted" />
     </div>
 

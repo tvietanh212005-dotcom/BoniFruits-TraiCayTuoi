@@ -6,6 +6,8 @@
 
     <h1>Quản lý đơn hàng</h1>
 
+    <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" />
+
     <%-- SỐ ĐƠN THEO TRẠNG THÁI (bấm để lọc nhanh) --%>
     <div class="status-tabs">
         <asp:Repeater ID="rptDemTrangThai" runat="server">

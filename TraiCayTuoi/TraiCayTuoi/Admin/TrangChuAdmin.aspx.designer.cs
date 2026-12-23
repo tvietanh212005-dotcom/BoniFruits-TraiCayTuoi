@@ -8,6 +8,16 @@ namespace TraiCayTuoi.Admin
 {
     public partial class TrangChuAdmin
     {
+        protected global::System.Web.UI.WebControls.Label lblThongBao;
+
+        /// <summary>
+        /// lblTieuDeO4 control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Label lblTieuDeO4;
+
+        /// <summary>
+        /// lblSoSanPham control.
+        /// </summary>
         protected global::System.Web.UI.WebControls.Label lblSoSanPham;
         protected global::System.Web.UI.WebControls.Label lblSoKhachHang;
         protected global::System.Web.UI.WebControls.Label lblDonChoXacNhan;
