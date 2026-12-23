@@ -1559,3 +1559,191 @@ textarea.form-control {
         align-items: center;
     }
 }
+
+
+/* =====================================================================
+   TRANG QUẢN TRỊ: DANH SÁCH, BỘ LỌC, FORM, THỐNG KÊ
+   ===================================================================== */
+
+.admin-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.admin-head h1 {
+    margin-bottom: 0;
+}
+
+.admin-head a:not(.btn) {
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.admin-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 20px;
+}
+
+.admin-filter .form-control {
+    width: auto;
+    min-width: 170px;
+    height: 40px;
+}
+
+.admin-filter input[type="text"].form-control {
+    min-width: 260px;
+}
+
+.small-input {
+    width: 100px !important;
+    min-width: 0 !important;
+}
+
+.thumb {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    border-radius: 6px;
+    background-color: #f7f3eb;
+}
+
+.stock-low {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.row-actions {
+    display: flex;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+.row-actions a {
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.row-actions a:hover {
+    text-decoration: underline;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 20px;
+    align-items: start;
+}
+
+.block-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.preview-image {
+    width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    border-radius: 10px;
+    background-color: #f7f3eb;
+    margin-bottom: 12px;
+}
+
+.file-input {
+    height: auto;
+    padding: 9px;
+    margin: 10px 0 6px;
+}
+
+.action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 20px;
+}
+
+.status-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.status-tabs a {
+    text-decoration: none;
+    padding: 8px 14px;
+}
+
+.paid {
+    color: #1e6b45;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.unpaid {
+    color: #9a6b00;
+    font-size: 13px;
+}
+
+.coupon-form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 18px;
+}
+
+.coupon-form .wide {
+    grid-column: 1 / -1;
+}
+
+.inline-radio td {
+    padding-right: 12px;
+    font-size: 14px;
+}
+
+.inline-radio input {
+    margin-right: 4px;
+}
+
+.quick-range {
+    width: 100%;
+    font-size: 14px;
+    color: #777777;
+}
+
+.quick-range a {
+    margin-left: 10px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.stat-grid.six {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.chart-box {
+    position: relative;
+    height: 340px;
+}
+
+.admin-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+@media (max-width: 1100px) {
+
+    .admin-form-grid,
+    .admin-two-col,
+    .coupon-form {
+        grid-template-columns: 1fr;
+    }
+}
