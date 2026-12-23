@@ -2,6 +2,9 @@
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Web.UI.WebControls;
+using TraiCayTuoi.Helpers;
+using TraiCayTuoi.Models;
 
 namespace TraiCayTuoi
 {
@@ -110,6 +113,57 @@ namespace TraiCayTuoi
                 else
                 {
                     lblKetQua.Text = dt.Rows.Count + " sản phẩm";
+                }
+            }
+        }
+
+
+        // =========================================
+        // NÚT "+ GIỎ HÀNG" TRÊN TỪNG SẢN PHẨM (Repeater ItemCommand)
+        // Lấy lại giá + tồn kho từ CSDL rồi thêm 1 đơn vị vào giỏ
+        // =========================================
+
+        protected void rptSanPham_ItemCommand(object source, RepeaterCommandEventArgs e)
+        {
+            if (e.CommandName != "ThemGio")
+            {
+                return;
+            }
+
+            int maSP = Convert.ToInt32(e.CommandArgument);
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                SqlCommand cmd = new SqlCommand(@"
+                    SELECT MaSP, TenSP, HinhAnh, DonVi, DonGia, SoLuong
+                    FROM SanPham
+                    WHERE MaSP = @MaSP AND TrangThai = 1", conn);
+                cmd.Parameters.Add("@MaSP", SqlDbType.Int).Value = maSP;
+
+                conn.Open();
+                using (SqlDataReader r = cmd.ExecuteReader())
+                {
+                    if (!r.Read() || Convert.ToInt32(r["SoLuong"]) <= 0)
+                    {
+                        return;
+                    }
+
+                    GioHangItem item = new GioHangItem
+                    {
+                        MaSP = maSP,
+                        TenSP = r["TenSP"].ToString(),
+                        HinhAnh = r["HinhAnh"].ToString(),
+                        DonVi = r["DonVi"].ToString(),
+                        DonGia = Convert.ToDecimal(r["DonGia"]),
+                        SoLuong = 1,
+                        TonKho = Convert.ToInt32(r["SoLuong"])
+                    };
+
+                    int trongGio = GioHang.Them(item);
+
+                    pnlDaThem.Visible = true;
+                    lblDaThem.Text = "Đã thêm " + item.TenSP + " vào giỏ hàng (trong giỏ: " +
+                        trongGio + " " + item.DonVi + "). ";
                 }
             }
         }

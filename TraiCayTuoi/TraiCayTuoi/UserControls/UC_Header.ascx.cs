@@ -3,6 +3,7 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Web.UI.WebControls;
+using TraiCayTuoi.Helpers;
 
 namespace TraiCayTuoi.UserControls
 {
@@ -18,8 +19,27 @@ namespace TraiCayTuoi.UserControls
                 LoadDanhMuc();
             }
 
-            HienThiTaiKhoan();
             DanhDauMenuDangChon();
+        }
+
+
+        // =========================================
+        // SỐ MÓN TRONG GIỎ HÀNG + TÀI KHOẢN
+        // Dùng PreRender (chạy SAU sự kiện Click của nút) để thông tin
+        // cập nhật ngay khi khách vừa bấm "Thêm vào giỏ hàng" / "Lưu thay đổi".
+        // =========================================
+
+        protected void Page_PreRender(object sender, EventArgs e)
+        {
+            // Tên tài khoản cũng hiển thị ở đây: nếu khách vừa sửa họ tên (TaiKhoan.aspx)
+            // thì menu đổi tên ngay trong lần tải trang đó
+            HienThiTaiKhoan();
+
+            int soLuong = GioHang.TongSoLuong();
+
+            lnkGioHang.Text = soLuong > 0
+                ? "Giỏ hàng <span class=\"cart-count\">" + soLuong + "</span>"
+                : "Giỏ hàng";
         }
 
 

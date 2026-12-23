@@ -14,8 +14,8 @@
     <div class="intro">
         <h1>Trái cây tươi mỗi ngày</h1>
         <div class="line"></div>
-        <p>BONI FRUITS cung cấp trái cây tươi ngon, chất lượng và an toàn.</p>
-        <p>Trái cây nhập khẩu và trái cây nội địa được lựa chọn kỹ càng.</p>
+        <p>BONI FRUITS chuyên trái cây cắt sẵn, fruit box, hộp hoa quả quà tặng và nước ép tươi.</p>
+        <p>Trái cây nhập khẩu và trái cây Việt Nam được lựa chọn kỹ, chỉ cắt gọt sau khi chốt đơn.</p>
     </div>
 
     <%-- SẢN PHẨM THEO TỪNG DANH MỤC

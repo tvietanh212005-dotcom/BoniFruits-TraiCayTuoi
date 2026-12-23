@@ -26,6 +26,7 @@ namespace TraiCayTuoi.UserControls
         protected global::System.Web.UI.WebControls.HyperLink lnkDangKy;
         protected global::System.Web.UI.WebControls.Panel pnlDaDangNhap;
         protected global::System.Web.UI.WebControls.Label lblHoTen;
+        protected global::System.Web.UI.WebControls.HyperLink lnkTaiKhoan;
         protected global::System.Web.UI.WebControls.HyperLink lnkQuanTri;
         protected global::System.Web.UI.WebControls.LinkButton btnDangXuat;
     }

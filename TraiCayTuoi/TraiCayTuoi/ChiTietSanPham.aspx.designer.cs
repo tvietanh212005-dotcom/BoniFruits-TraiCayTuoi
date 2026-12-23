@@ -39,5 +39,17 @@ namespace TraiCayTuoi
         protected global::System.Web.UI.WebControls.Label lblMoTa;
         protected global::System.Web.UI.WebControls.Label lblCongDung;
         protected global::System.Web.UI.WebControls.Literal litLuuY;
+        protected global::System.Web.UI.WebControls.Label lblSaoTrungBinh;
+        protected global::System.Web.UI.WebControls.Panel pnlDaThem;
+        protected global::System.Web.UI.WebControls.HyperLink lnkXemGio;
+        protected global::System.Web.UI.WebControls.Label lblTongQuanDanhGia;
+        protected global::System.Web.UI.WebControls.Panel pnlVietDanhGia;
+        protected global::System.Web.UI.WebControls.RadioButtonList rblSoSao;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvSoSao;
+        protected global::System.Web.UI.WebControls.TextBox txtNoiDungDanhGia;
+        protected global::System.Web.UI.WebControls.Button btnGuiDanhGia;
+        protected global::System.Web.UI.WebControls.Label lblDanhGiaInfo;
+        protected global::System.Web.UI.WebControls.Repeater rptDanhGia;
+
     }
 }

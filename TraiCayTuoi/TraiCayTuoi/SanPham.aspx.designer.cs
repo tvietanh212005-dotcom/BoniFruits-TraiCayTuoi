@@ -19,6 +19,9 @@ namespace TraiCayTuoi
         protected global::System.Web.UI.WebControls.Button btnTimKiem;
         protected global::System.Web.UI.WebControls.HyperLink lnkTatCa;
         protected global::System.Web.UI.WebControls.Repeater rptDanhMuc;
+        protected global::System.Web.UI.WebControls.Panel pnlDaThem;
+        protected global::System.Web.UI.WebControls.Label lblDaThem;
+        protected global::System.Web.UI.WebControls.HyperLink lnkXemGio;
         protected global::System.Web.UI.WebControls.Label lblKetQua;
         protected global::System.Web.UI.WebControls.Repeater rptSanPham;
         protected global::System.Web.UI.WebControls.Panel pnlKhongCo;

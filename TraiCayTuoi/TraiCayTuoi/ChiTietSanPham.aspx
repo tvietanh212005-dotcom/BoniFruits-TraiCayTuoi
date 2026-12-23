@@ -74,11 +74,18 @@
                     <div class="total">Tổng tiền: <asp:Label ID="lblTongTien" runat="server" /></div>
                 </div>
 
+                <div class="rating-line">
+                    <asp:Label ID="lblSaoTrungBinh" runat="server" />
+                </div>
+
                 <asp:Button ID="btnThemGioHang" runat="server"
                     Text="🛒  Thêm vào giỏ hàng" CssClass="btn btn-lg"
                     OnClick="btnThemGioHang_Click" />
 
-                <asp:Label ID="lblThongBao" runat="server" Visible="false" />
+                <asp:Panel ID="pnlDaThem" runat="server" CssClass="alert alert-success" Visible="false">
+                    <asp:Label ID="lblThongBao" runat="server" />
+                    <asp:HyperLink ID="lnkXemGio" runat="server" NavigateUrl="~/GioHang.aspx">Xem giỏ hàng →</asp:HyperLink>
+                </asp:Panel>
 
             </div>
         </div>
@@ -117,6 +124,55 @@
         <div class="info-box">
             <h2>Quý khách lưu ý</h2>
             <asp:Literal ID="litLuuY" runat="server" />
+        </div>
+
+        <%-- ĐÁNH GIÁ SẢN PHẨM --%>
+        <div class="info-box" id="danh-gia">
+            <h2>Đánh giá sản phẩm</h2>
+
+            <div class="review-summary">
+                <asp:Label ID="lblTongQuanDanhGia" runat="server" />
+            </div>
+
+            <%-- FORM VIẾT ĐÁNH GIÁ: chỉ hiện khi khách đã mua và nhận hàng --%>
+            <asp:Panel ID="pnlVietDanhGia" runat="server" CssClass="review-form" Visible="false">
+                <h3>Viết đánh giá của bạn</h3>
+
+                <asp:RadioButtonList ID="rblSoSao" runat="server" RepeatDirection="Horizontal" CssClass="star-select">
+                    <asp:ListItem Value="5" Text="★★★★★" />
+                    <asp:ListItem Value="4" Text="★★★★" />
+                    <asp:ListItem Value="3" Text="★★★" />
+                    <asp:ListItem Value="2" Text="★★" />
+                    <asp:ListItem Value="1" Text="★" />
+                </asp:RadioButtonList>
+                <asp:RequiredFieldValidator ID="rfvSoSao" runat="server"
+                    ControlToValidate="rblSoSao" ValidationGroup="DanhGia"
+                    ErrorMessage="Vui lòng chọn số sao." Display="Dynamic" CssClass="error" />
+
+                <asp:TextBox ID="txtNoiDungDanhGia" runat="server" TextMode="MultiLine" MaxLength="1000"
+                    CssClass="form-control" placeholder="Chia sẻ cảm nhận của bạn về sản phẩm..." />
+
+                <asp:Button ID="btnGuiDanhGia" runat="server" Text="Gửi đánh giá" CssClass="btn"
+                    ValidationGroup="DanhGia" OnClick="btnGuiDanhGia_Click" />
+            </asp:Panel>
+
+            <%-- Thông báo khi không được viết đánh giá (chưa đăng nhập, chưa mua, đã đánh giá...) --%>
+            <asp:Label ID="lblDanhGiaInfo" runat="server" CssClass="review-note" />
+
+            <%-- DANH SÁCH ĐÁNH GIÁ --%>
+            <asp:Repeater ID="rptDanhGia" runat="server">
+                <ItemTemplate>
+                    <div class="review-item">
+                        <div class="review-head">
+                            <strong><%# Eval("HoTen") %></strong>
+                            <%# VeSao(Convert.ToDouble(Eval("SoSao"))) %>
+                            <span class="review-date"><%# Eval("NgayDanhGia", "{0:dd/MM/yyyy}") %></span>
+                        </div>
+                        <%-- Server.HtmlEncode: hiện bình luận dạng chữ thường, chặn khách chèn mã HTML/JavaScript --%>
+                        <div class="review-text"><%# Server.HtmlEncode(Convert.ToString(Eval("NoiDung"))) %></div>
+                    </div>
+                </ItemTemplate>
+            </asp:Repeater>
         </div>
 
     </div>

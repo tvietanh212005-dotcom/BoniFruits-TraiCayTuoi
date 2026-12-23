@@ -35,6 +35,7 @@
                 </div>
             </div>
 
+            <%-- Số món trong giỏ được gán ở Page_PreRender (sau khi các nút "Thêm vào giỏ" đã chạy) --%>
             <asp:HyperLink ID="lnkGioHang" runat="server" NavigateUrl="~/GioHang.aspx">Giỏ hàng</asp:HyperLink>
 
             <asp:HyperLink ID="lnkDonHang" runat="server" NavigateUrl="~/DonHang.aspx">Đơn hàng</asp:HyperLink>
@@ -49,6 +50,8 @@
         <%-- TÀI KHOẢN: đã đăng nhập -> hiện tên + Đăng xuất --%>
         <asp:Panel ID="pnlDaDangNhap" runat="server" CssClass="user-box" Visible="false">
             <span>Xin chào, <strong><asp:Label ID="lblHoTen" runat="server" /></strong></span>
+
+            <asp:HyperLink ID="lnkTaiKhoan" runat="server" NavigateUrl="~/TaiKhoan.aspx">Tài khoản</asp:HyperLink>
 
             <asp:HyperLink ID="lnkQuanTri" runat="server" NavigateUrl="~/Admin/TrangChuAdmin.aspx" Visible="false">Quản trị</asp:HyperLink>
 

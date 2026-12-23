@@ -2,6 +2,8 @@
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using TraiCayTuoi.Helpers;
+using TraiCayTuoi.Models;
 
 namespace TraiCayTuoi
 {
@@ -29,12 +31,26 @@ namespace TraiCayTuoi
             set { ViewState["TonKho"] = value; }
         }
 
+        // Thông tin cần cho giỏ hàng, cũng giữ trong ViewState
+        private string TenSP
+        {
+            get { return Convert.ToString(ViewState["TenSP"]); }
+            set { ViewState["TenSP"] = value; }
+        }
+
+        private string HinhAnh
+        {
+            get { return Convert.ToString(ViewState["HinhAnh"]); }
+            set { ViewState["HinhAnh"] = value; }
+        }
+
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
                 LoadChiTietSanPham();
+                LoadDanhGia();
             }
         }
 
@@ -98,6 +114,8 @@ namespace TraiCayTuoi
 
                     // TÊN + TIÊU ĐỀ TRANG
                     string tenSP = reader["TenSP"].ToString();
+                    TenSP = tenSP;
+                    HinhAnh = reader["HinhAnh"].ToString();
                     lblTenSP.Text = tenSP;
                     lblTenBreadcrumb.Text = tenSP;
                     Page.Title = tenSP;
@@ -270,21 +288,201 @@ namespace TraiCayTuoi
 
 
         // =========================================
-        // THÊM VÀO GIỎ HÀNG
-        // (Giỏ hàng lưu trong Session sẽ làm ở giai đoạn 3)
+        // THÊM VÀO GIỎ HÀNG (lưu trong Session qua lớp GioHang)
         // =========================================
 
         protected void btnThemGioHang_Click(object sender, EventArgs e)
         {
             // Validator chạy cả phía server: nếu số lượng sai thì dừng
+            if (!Page.IsValid || TonKho <= 0)
+            {
+                return;
+            }
+
+            int soLuongThem = DocSoLuong();
+
+            GioHangItem item = new GioHangItem
+            {
+                MaSP = GetMaSP(),
+                TenSP = TenSP,
+                HinhAnh = HinhAnh,
+                DonVi = lblDonVi.Text,
+                DonGia = DonGia,
+                SoLuong = soLuongThem,
+                TonKho = TonKho
+            };
+
+            int soLuongTrongGio = GioHang.Them(item);
+
+            pnlDaThem.Visible = true;
+
+            if (soLuongTrongGio < soLuongThem || soLuongTrongGio == TonKho)
+            {
+                lblThongBao.Text = "Giỏ hàng đã có " + soLuongTrongGio + " " + lblDonVi.Text +
+                    " " + TenSP + " (tối đa theo số lượng còn trong kho). ";
+            }
+            else
+            {
+                lblThongBao.Text = "Đã thêm " + soLuongThem + " " + lblDonVi.Text + " " + TenSP +
+                    " vào giỏ hàng (trong giỏ: " + soLuongTrongGio + "). ";
+            }
+        }
+
+
+        // =========================================
+        // ĐÁNH GIÁ SẢN PHẨM
+        // =========================================
+
+        private void LoadDanhGia()
+        {
+            int maSP = GetMaSP();
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+
+                // 1. ĐIỂM TRUNG BÌNH + SỐ LƯỢT
+                SqlCommand cmdTk = new SqlCommand(@"
+                    SELECT COUNT(*) AS SoLuot, AVG(CAST(SoSao AS FLOAT)) AS TrungBinh
+                    FROM DanhGia
+                    WHERE MaSP = @MaSP AND HienThi = 1", conn);
+                cmdTk.Parameters.Add("@MaSP", SqlDbType.Int).Value = maSP;
+
+                using (SqlDataReader r = cmdTk.ExecuteReader())
+                {
+                    r.Read();
+                    int soLuot = Convert.ToInt32(r["SoLuot"]);
+
+                    if (soLuot == 0)
+                    {
+                        lblTongQuanDanhGia.Text = "Chưa có đánh giá nào.";
+                        lblSaoTrungBinh.Text = "Chưa có đánh giá";
+                    }
+                    else
+                    {
+                        double tb = Convert.ToDouble(r["TrungBinh"]);
+                        string sao = VeSao(tb);
+
+                        lblTongQuanDanhGia.Text = sao + " <strong>" + tb.ToString("0.0") + "/5</strong> (" + soLuot + " đánh giá)";
+                        lblSaoTrungBinh.Text = sao + " " + tb.ToString("0.0") + " · " + soLuot + " đánh giá";
+                    }
+                }
+
+                // 2. DANH SÁCH ĐÁNH GIÁ (mới nhất lên đầu)
+                SqlCommand cmdDs = new SqlCommand(@"
+                    SELECT dg.SoSao, dg.NoiDung, dg.NgayDanhGia, kh.HoTen
+                    FROM DanhGia dg
+                    INNER JOIN KhachHang kh ON kh.MaKH = dg.MaKH
+                    WHERE dg.MaSP = @MaSP AND dg.HienThi = 1
+                    ORDER BY dg.NgayDanhGia DESC", conn);
+                cmdDs.Parameters.Add("@MaSP", SqlDbType.Int).Value = maSP;
+
+                DataTable dt = new DataTable();
+                new SqlDataAdapter(cmdDs).Fill(dt);
+                rptDanhGia.DataSource = dt;
+                rptDanhGia.DataBind();
+
+                // 3. KHÁCH NÀY CÓ ĐƯỢC VIẾT ĐÁNH GIÁ KHÔNG?
+                string lyDo;
+                pnlVietDanhGia.Visible = DuocDanhGia(conn, maSP, out lyDo);
+                lblDanhGiaInfo.Text = lyDo;
+                lblDanhGiaInfo.Visible = lyDo != "";
+            }
+        }
+
+        /// <summary>
+        /// Chỉ khách ĐÃ ĐĂNG NHẬP, ĐÃ NHẬN HÀNG (đơn "Đã giao" có sản phẩm này)
+        /// và CHƯA đánh giá sản phẩm này mới được viết đánh giá.
+        /// </summary>
+        private bool DuocDanhGia(SqlConnection conn, int maSP, out string lyDo)
+        {
+            if (!TaiKhoan.DaDangNhap())
+            {
+                lyDo = "Vui lòng <a href=\"" + ResolveUrl("~/DangNhap.aspx?ReturnUrl=" + Server.UrlEncode(Request.RawUrl)) +
+                       "\">đăng nhập</a> để đánh giá sản phẩm.";
+                return false;
+            }
+
+            int maKH = TaiKhoan.MaKH();
+
+            SqlCommand cmdMua = new SqlCommand(@"
+                SELECT COUNT(*)
+                FROM DonHang dh
+                INNER JOIN ChiTietDonHang ct ON ct.MaDH = dh.MaDH
+                WHERE dh.MaKH = @MaKH AND ct.MaSP = @MaSP AND dh.TrangThai = N'Đã giao'", conn);
+            cmdMua.Parameters.Add("@MaKH", SqlDbType.Int).Value = maKH;
+            cmdMua.Parameters.Add("@MaSP", SqlDbType.Int).Value = maSP;
+
+            if (Convert.ToInt32(cmdMua.ExecuteScalar()) == 0)
+            {
+                lyDo = "Chỉ khách hàng đã mua và nhận sản phẩm này mới có thể đánh giá.";
+                return false;
+            }
+
+            SqlCommand cmdDaDG = new SqlCommand(
+                "SELECT COUNT(*) FROM DanhGia WHERE MaKH = @MaKH AND MaSP = @MaSP", conn);
+            cmdDaDG.Parameters.Add("@MaKH", SqlDbType.Int).Value = maKH;
+            cmdDaDG.Parameters.Add("@MaSP", SqlDbType.Int).Value = maSP;
+
+            if (Convert.ToInt32(cmdDaDG.ExecuteScalar()) > 0)
+            {
+                lyDo = "Bạn đã đánh giá sản phẩm này. Cảm ơn bạn!";
+                return false;
+            }
+
+            lyDo = "";
+            return true;
+        }
+
+        protected void btnGuiDanhGia_Click(object sender, EventArgs e)
+        {
             if (!Page.IsValid)
             {
                 return;
             }
 
-            lblThongBao.Visible = true;
-            lblThongBao.CssClass = "alert alert-success";
-            lblThongBao.Text = "Chức năng giỏ hàng sẽ hoạt động ở giai đoạn 3.";
+            int maSP = GetMaSP();
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+
+                // Kiểm tra lại phía server: không tin vào việc nút có hiện hay không
+                string lyDo;
+                if (!DuocDanhGia(conn, maSP, out lyDo))
+                {
+                    LoadDanhGia();
+                    return;
+                }
+
+                string noiDung = txtNoiDungDanhGia.Text.Trim();
+
+                SqlCommand cmd = new SqlCommand(@"
+                    INSERT INTO DanhGia (MaSP, MaKH, SoSao, NoiDung)
+                    VALUES (@MaSP, @MaKH, @SoSao, @NoiDung)", conn);
+                cmd.Parameters.Add("@MaSP", SqlDbType.Int).Value = maSP;
+                cmd.Parameters.Add("@MaKH", SqlDbType.Int).Value = TaiKhoan.MaKH();
+                cmd.Parameters.Add("@SoSao", SqlDbType.TinyInt).Value = Convert.ToByte(rblSoSao.SelectedValue);
+                cmd.Parameters.Add("@NoiDung", SqlDbType.NVarChar, 1000).Value =
+                    noiDung == "" ? (object)DBNull.Value : noiDung;
+
+                cmd.ExecuteNonQuery();
+            }
+
+            txtNoiDungDanhGia.Text = "";
+            rblSoSao.ClearSelection();
+            LoadDanhGia();
+        }
+
+        /// <summary>
+        /// Vẽ 5 ngôi sao theo điểm (làm tròn), ví dụ 4.3 -> 4 sao vàng + 1 sao xám.
+        /// protected: được gọi cả từ Repeater trong ChiTietSanPham.aspx
+        /// </summary>
+        protected string VeSao(double diem)
+        {
+            int soSao = (int)Math.Round(diem);
+            return "<span class=\"stars\">" + new string('★', soSao) +
+                   "<span class=\"stars-off\">" + new string('★', 5 - soSao) + "</span></span>";
         }
     }
 }

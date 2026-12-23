@@ -121,6 +121,7 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Images\banner.jpg" />
+    <Content Include="Images\qr-chuyen-khoan.png" />
     <Content Include="Images\buoi-da-xanh.jpg" />
     <Content Include="Images\cam-nam-phi.jpg" />
     <Content Include="Images\cam-uc.jpg" />
@@ -222,6 +223,12 @@
     <Content Include="Scripts\WebForms\WebUIValidation.js" />
     <Content Include="Site.Master" />
     <Content Include="TrangChu.aspx" />
+    <Content Include="GioHang.aspx" />
+    <Content Include="ThanhToan.aspx" />
+    <Content Include="DatHangThanhCong.aspx" />
+    <Content Include="DonHang.aspx" />
+    <Content Include="XemDonHang.aspx" />
+    <Content Include="TaiKhoan.aspx" />
     <Content Include="DangKy.aspx" />
     <Content Include="DangNhap.aspx" />
     <Content Include="Admin\Admin.Master" />
@@ -296,6 +303,52 @@
       <DependentUpon>TrangChuAdmin.aspx</DependentUpon>
     </Compile>
     <Compile Include="Helpers\BaoMat.cs" />
+    <Compile Include="GioHang.aspx.cs">
+      <DependentUpon>GioHang.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GioHang.aspx.designer.cs">
+      <DependentUpon>GioHang.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ThanhToan.aspx.cs">
+      <DependentUpon>ThanhToan.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ThanhToan.aspx.designer.cs">
+      <DependentUpon>ThanhToan.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DatHangThanhCong.aspx.cs">
+      <DependentUpon>DatHangThanhCong.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DatHangThanhCong.aspx.designer.cs">
+      <DependentUpon>DatHangThanhCong.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DonHang.aspx.cs">
+      <DependentUpon>DonHang.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DonHang.aspx.designer.cs">
+      <DependentUpon>DonHang.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="XemDonHang.aspx.cs">
+      <DependentUpon>XemDonHang.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="XemDonHang.aspx.designer.cs">
+      <DependentUpon>XemDonHang.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TaiKhoan.aspx.cs">
+      <DependentUpon>TaiKhoan.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TaiKhoan.aspx.designer.cs">
+      <DependentUpon>TaiKhoan.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\GioHang.cs" />
+    <Compile Include="Helpers\QuyTacDonHang.cs" />
+    <Compile Include="Helpers\TaiKhoan.cs" />
+    <Compile Include="Models\GioHangItem.cs" />
     <Compile Include="UserControls\UC_Header.ascx.cs">
       <DependentUpon>UC_Header.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
