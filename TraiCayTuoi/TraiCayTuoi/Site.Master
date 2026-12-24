@@ -12,7 +12,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%: Page.Title %> - BONI FRUITS</title>
 
-    <link href="~/Content/boni.css" rel="stylesheet" type="text/css" />
+    <%-- ?v=...: đổi số mỗi khi sửa CSS để trình duyệt không dùng bản cũ đã lưu --%>
+    <link href="~/Content/boni.css?v=20261225" rel="stylesheet" type="text/css" />
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
 
     <%-- Trang con có thể thêm CSS/JS riêng vào đây --%>

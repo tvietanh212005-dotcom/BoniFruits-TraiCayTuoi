@@ -88,8 +88,14 @@ namespace TraiCayTuoi.Admin
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            lblHoTen.Text = Server.HtmlEncode(Convert.ToString(Session["HoTen"]));
-            lblVaiTro.Text = PhanQuyen.TenVaiTro(Session["Quyen"]);
+            string hoTen = Convert.ToString(Session["HoTen"]).Trim();
+            string vaiTro = PhanQuyen.TenVaiTro(Session["Quyen"]);
+
+            lblHoTen.Text = Server.HtmlEncode(hoTen);
+            lblVaiTro.Text = vaiTro;
+
+            // Tên tài khoản trùng tên vai trò (vd. tài khoản "Quản trị viên") -> không hiện 2 lần
+            lblVaiTro.Visible = !string.Equals(hoTen, vaiTro, StringComparison.OrdinalIgnoreCase);
         }
 
         // Menu tạo từ Web.sitemap: mục nào người đang đăng nhập không được vào thì bỏ đi
