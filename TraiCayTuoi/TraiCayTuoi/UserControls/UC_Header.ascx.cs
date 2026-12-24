@@ -97,7 +97,7 @@ namespace TraiCayTuoi.UserControls
                 .GetFileName(Page.AppRelativeVirtualPath)
                 .ToLower();
 
-            HyperLink[] dsMenu = { lnkTrangChu, lnkSanPham, lnkGioHang, lnkDonHang };
+            HyperLink[] dsMenu = { lnkTrangChu, lnkSanPham, lnkGioHang, lnkDonHang, lnkLienHe };
 
             foreach (HyperLink link in dsMenu)
             {

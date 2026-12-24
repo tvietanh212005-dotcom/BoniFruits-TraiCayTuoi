@@ -17,5 +17,22 @@ namespace TraiCayTuoi
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
         }
+
+        // =========================================
+        // LỖI 404: gõ sai địa chỉ -> hiện trang "Không tìm thấy" thân thiện.
+        // Chỉ bắt lỗi 404; lỗi khác (lỗi code, lỗi CSDL) vẫn hiện trang lỗi chi tiết
+        // của ASP.NET để dễ sửa khi phát triển.
+        // =========================================
+        void Application_Error(object sender, EventArgs e)
+        {
+            HttpException loi = Server.GetLastError() as HttpException;
+
+            if (loi != null && loi.GetHttpCode() == 404)
+            {
+                Server.ClearError();
+                Response.Clear();
+                Server.Transfer("~/KhongTimThay.aspx");
+            }
+        }
     }
 }

@@ -17,6 +17,16 @@ namespace TraiCayTuoi.UserControls
         protected global::System.Web.UI.WebControls.HyperLink lnkSanPham;
         protected global::System.Web.UI.WebControls.HyperLink lnkGioHang;
         protected global::System.Web.UI.WebControls.HyperLink lnkDonHang;
+
+        /// <summary>
+        /// lnkGioiThieu control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.HyperLink lnkGioiThieu;
+
+        /// <summary>
+        /// lnkLienHe control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.HyperLink lnkLienHe;
         protected global::System.Web.UI.WebControls.Literal litDiaChi;
         protected global::System.Web.UI.WebControls.HyperLink lnkHotline;
         protected global::System.Web.UI.WebControls.HyperLink lnkHotlineQuaTang;

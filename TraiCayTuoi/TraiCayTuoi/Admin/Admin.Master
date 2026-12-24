@@ -9,7 +9,7 @@
     <title><%: Page.Title %> - Quản trị BONI FRUITS</title>
 
     <%-- ?v=...: đổi số mỗi khi sửa CSS để trình duyệt không dùng bản cũ đã lưu --%>
-    <link href="~/Content/boni.css?v=20261225" rel="stylesheet" type="text/css" />
+    <link href="~/Content/boni.css?v=20261225c" rel="stylesheet" type="text/css" />
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
 
     <asp:ContentPlaceHolder ID="HeadContent" runat="server">

@@ -254,6 +254,10 @@
     <Content Include="Admin\QuanLyDanhGia.aspx" />
     <Content Include="Admin\ThongKe.aspx" />
     <Content Include="Admin\QuanLyTaiKhoan.aspx" />
+    <Content Include="Admin\QuanLyLienHe.aspx" />
+    <Content Include="GioiThieu.aspx" />
+    <Content Include="LienHe.aspx" />
+    <Content Include="KhongTimThay.aspx" />
     <Content Include="GioHang.aspx" />
     <Content Include="ThanhToan.aspx" />
     <Content Include="DatHangThanhCong.aspx" />
@@ -450,6 +454,34 @@
     </Compile>
     <Compile Include="Admin\QuanLyTaiKhoan.aspx.designer.cs">
       <DependentUpon>QuanLyTaiKhoan.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\QuanLyLienHe.aspx.cs">
+      <DependentUpon>QuanLyLienHe.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\QuanLyLienHe.aspx.designer.cs">
+      <DependentUpon>QuanLyLienHe.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GioiThieu.aspx.cs">
+      <DependentUpon>GioiThieu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GioiThieu.aspx.designer.cs">
+      <DependentUpon>GioiThieu.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="LienHe.aspx.cs">
+      <DependentUpon>LienHe.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="LienHe.aspx.designer.cs">
+      <DependentUpon>LienHe.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="KhongTimThay.aspx.cs">
+      <DependentUpon>KhongTimThay.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="KhongTimThay.aspx.designer.cs">
+      <DependentUpon>KhongTimThay.aspx</DependentUpon>
     </Compile>
     <Compile Include="Helpers\XuLyDonHang.cs" />
     <Compile Include="UserControls\UC_Header.ascx.cs">
