@@ -1773,7 +1773,7 @@ textarea.form-control {
 
 .about-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 20px;
 }
 
@@ -1827,6 +1827,17 @@ textarea.form-control {
 
 .about-contact p {
     margin: 6px 0;
+}
+
+/* Nút trong khung liên hệ: rộng vừa chữ, không kéo hết chiều ngang như .btn-lg ở form */
+.about-contact .btn {
+    width: auto;
+    margin-top: 0;
+    padding: 0 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
 }
 
 .contact-info ul {
