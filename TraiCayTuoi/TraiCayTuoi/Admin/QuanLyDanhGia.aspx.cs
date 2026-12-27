@@ -3,6 +3,7 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Web.UI.WebControls;
+using TraiCayTuoi.Helpers;
 
 namespace TraiCayTuoi.Admin
 {
@@ -56,10 +57,41 @@ namespace TraiCayTuoi.Admin
             }
         }
 
+        /// <summary>Người đang đăng nhập có phải quản trị viên không (hiện nút Xóa)</summary>
+        protected bool LaQuanTri
+        {
+            get { return PhanQuyen.LaQuanTri(); }
+        }
+
         /// <summary>Đánh giá 1-2 sao chưa xem (dùng trong markup)</summary>
         protected bool LaDanhGiaXauMoi(object soSao, object daXem)
         {
             return Convert.ToInt32(soSao) <= 2 && !Convert.ToBoolean(daXem);
+        }
+
+        // Xóa vĩnh viễn 1 đánh giá. Kiểm tra quyền lại ở máy chủ: nút bị ẩn chưa đủ an toàn
+        private void XoaDanhGia(int maDG)
+        {
+            if (!PhanQuyen.LaQuanTri())
+            {
+                lblThongBao.Visible = true;
+                lblThongBao.CssClass = "alert alert-error";
+                lblThongBao.Text = "Chỉ quản trị viên mới được xóa đánh giá.";
+                return;
+            }
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                SqlCommand cmd = new SqlCommand("DELETE FROM DanhGia WHERE MaDG = @MaDG", conn);
+                cmd.Parameters.Add("@MaDG", SqlDbType.Int).Value = maDG;
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+
+            lblThongBao.Visible = true;
+            lblThongBao.CssClass = "alert alert-success";
+            lblThongBao.Text = "Đã xóa đánh giá.";
+            LoadDanhGia();
         }
 
         protected void btnDaXemTatCa_Click(object sender, EventArgs e)
@@ -92,6 +124,12 @@ namespace TraiCayTuoi.Admin
         // Ẩn đánh giá không phù hợp (ngôn từ xấu, spam...): không xóa, chỉ không hiện ra trang sản phẩm
         protected void gvDanhGia_RowCommand(object sender, GridViewCommandEventArgs e)
         {
+            if (e.CommandName == "Xoa")
+            {
+                XoaDanhGia(Convert.ToInt32(e.CommandArgument));
+                return;
+            }
+
             if (e.CommandName != "AnHien" && e.CommandName != "DaXem")
             {
                 return;
