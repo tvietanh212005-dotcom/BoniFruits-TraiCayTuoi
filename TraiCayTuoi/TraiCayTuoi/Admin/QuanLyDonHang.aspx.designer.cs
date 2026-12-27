@@ -14,9 +14,19 @@ namespace TraiCayTuoi.Admin
         /// </summary>
         protected global::System.Web.UI.WebControls.Label lblThongBao;
         protected global::System.Web.UI.WebControls.Repeater rptDemTrangThai;
+
+        /// <summary>
+        /// lnkChuaNhanTien control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.HyperLink lnkChuaNhanTien;
         protected global::System.Web.UI.WebControls.Panel pnlLoc;
         protected global::System.Web.UI.WebControls.TextBox txtTimKiem;
         protected global::System.Web.UI.WebControls.DropDownList ddlTrangThai;
+
+        /// <summary>
+        /// ddlThanhToan control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.DropDownList ddlThanhToan;
         protected global::System.Web.UI.WebControls.TextBox txtTuNgay;
         protected global::System.Web.UI.WebControls.TextBox txtDenNgay;
         protected global::System.Web.UI.WebControls.Button btnLoc;

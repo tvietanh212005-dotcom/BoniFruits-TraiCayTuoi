@@ -10,6 +10,11 @@ namespace TraiCayTuoi.Admin
     {
         protected global::System.Web.UI.WebControls.HyperLink lnkThem;
         protected global::System.Web.UI.WebControls.Label lblThongBao;
+
+        /// <summary>
+        /// lnkHetHang control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.HyperLink lnkHetHang;
         protected global::System.Web.UI.WebControls.Panel pnlLoc;
         protected global::System.Web.UI.WebControls.TextBox txtTimKiem;
         protected global::System.Web.UI.WebControls.DropDownList ddlDanhMuc;

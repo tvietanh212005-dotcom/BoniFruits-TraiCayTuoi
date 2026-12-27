@@ -18,6 +18,7 @@
                 </a>
             </ItemTemplate>
         </asp:Repeater>
+        <asp:HyperLink ID="lnkChuaNhanTien" runat="server" CssClass="badge-money" NavigateUrl="~/Admin/QuanLyDonHang.aspx?tien=chua" />
     </div>
 
     <%-- BỘ LỌC --%>
@@ -30,6 +31,11 @@
             <asp:ListItem Value="Đang giao" />
             <asp:ListItem Value="Đã giao" />
             <asp:ListItem Value="Đã hủy" />
+        </asp:DropDownList>
+
+        <asp:DropDownList ID="ddlThanhToan" runat="server" CssClass="form-control">
+            <asp:ListItem Value="" Text="Mọi thanh toán" />
+            <asp:ListItem Value="chua" Text="Chuyển khoản chưa nhận tiền" />
         </asp:DropDownList>
 
         <span class="muted">Từ</span>

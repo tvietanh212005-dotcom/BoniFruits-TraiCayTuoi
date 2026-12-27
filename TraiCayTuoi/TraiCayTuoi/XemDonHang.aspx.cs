@@ -94,11 +94,15 @@ namespace TraiCayTuoi
                 // CHI TIẾT ĐƠN (JOIN với SanPham để lấy tên, ảnh)
                 SqlCommand cmdCT = new SqlCommand(@"
                     SELECT ct.MaSP, sp.TenSP, sp.HinhAnh, sp.DonVi, ct.SoLuong, ct.DonGia,
-                           ct.SoLuong * ct.DonGia AS ThanhTien
+                           ct.SoLuong * ct.DonGia AS ThanhTien,
+                           CASE WHEN EXISTS (SELECT 1 FROM DanhGia dg
+                                             WHERE dg.MaSP = ct.MaSP AND dg.MaKH = @MaKH)
+                                THEN 1 ELSE 0 END AS DaDanhGia
                     FROM ChiTietDonHang ct
                     INNER JOIN SanPham sp ON sp.MaSP = ct.MaSP
                     WHERE ct.MaDH = @MaDH", conn);
                 cmdCT.Parameters.Add("@MaDH", SqlDbType.Int).Value = maDH;
+                cmdCT.Parameters.Add("@MaKH", SqlDbType.Int).Value = TaiKhoan.MaKH();
 
                 DataTable dt = new DataTable();
                 new SqlDataAdapter(cmdCT).Fill(dt);

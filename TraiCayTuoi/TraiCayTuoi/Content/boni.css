@@ -1898,3 +1898,143 @@ textarea.form-control {
     vertical-align: middle;
 }
 
+.menu-badge + .menu-badge {
+    margin-left: 4px;
+}
+
+.menu-badge.badge-blue   { background-color: #1f6fd1; }
+.menu-badge.badge-orange { background-color: #e88a1a; }
+
+/* Ô "chuyển khoản chưa nhận tiền" ở trang Quản lý đơn hàng */
+.badge-money {
+    background-color: #dcecff;
+    color: #1f5fa8;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.alert-warning {
+    background-color: #fff3d6;
+    color: #8a5a00;
+    border: 1px solid #f0d48a;
+}
+
+.alert-link {
+    display: block;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   ĐƠN HÀNG CỦA TÔI (kiểu Shopee)
+   ========================================= */
+.order-page {
+    max-width: 980px;
+}
+
+.order-tabs {
+    display: flex;
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin-bottom: 18px;
+}
+
+.order-tabs a {
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+    padding: 16px 10px;
+    color: #333333;
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+}
+
+.order-tabs a.active,
+.order-tabs a:hover {
+    color: #184d3b;
+    border-bottom-color: #184d3b;
+}
+
+.order-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+}
+
+.order-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.order-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.order-more {
+    padding: 8px 0;
+}
+
+.order-card-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #eeeeee;
+}
+
+.order-total strong {
+    color: #d85c45;
+    font-size: 20px;
+}
+
+.order-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.order-actions .btn {
+    text-decoration: none;
+    min-width: 120px;
+    text-align: center;
+}
+
+.order-empty {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.order-empty-icon {
+    font-size: 54px;
+}
+
+.order-pager {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin: 10px 0 30px;
+}
+
+.order-pager a {
+    text-decoration: none;
+}
+

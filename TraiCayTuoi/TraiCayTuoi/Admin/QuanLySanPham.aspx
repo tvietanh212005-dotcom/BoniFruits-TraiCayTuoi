@@ -10,6 +10,10 @@
 
     <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" />
 
+    <%-- Cảnh báo sản phẩm đang bán mà đã hết hàng (cùng điều kiện với số cam trên menu) --%>
+    <asp:HyperLink ID="lnkHetHang" runat="server" CssClass="alert alert-warning alert-link"
+        NavigateUrl="~/Admin/QuanLySanPham.aspx?loc=het" Visible="false" />
+
     <%-- BỘ LỌC --%>
     <asp:Panel ID="pnlLoc" runat="server" CssClass="admin-filter panel" DefaultButton="btnLoc">
         <asp:TextBox ID="txtTimKiem" runat="server" CssClass="form-control" placeholder="Tìm theo tên sản phẩm..." />
@@ -21,6 +25,7 @@
             <asp:ListItem Value="1" Text="Đang bán" />
             <asp:ListItem Value="0" Text="Đã ẩn" />
             <asp:ListItem Value="saphet" Text="Sắp hết hàng (≤ 10)" />
+            <asp:ListItem Value="het" Text="Đang bán nhưng hết hàng" />
         </asp:DropDownList>
 
         <asp:Button ID="btnLoc" runat="server" Text="Lọc" CssClass="btn" OnClick="btnLoc_Click" />

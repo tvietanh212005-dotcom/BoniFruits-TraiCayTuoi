@@ -22,6 +22,12 @@ namespace TraiCayTuoi.Admin
                     ddlTrangThai.SelectedValue = tt;
                 }
 
+                // ?tien=chua: đơn chuyển khoản chưa nhận tiền (từ số xanh trên menu)
+                if (Request.QueryString["tien"] == "chua")
+                {
+                    ddlThanhToan.SelectedValue = "chua";
+                }
+
                 // Vừa xóa một đơn đã hủy ở trang chi tiết (?xoa=MaDH)
                 int maXoa;
                 if (int.TryParse(Request.QueryString["xoa"], out maXoa))
@@ -64,6 +70,15 @@ namespace TraiCayTuoi.Admin
                 new SqlDataAdapter(sql, conn).Fill(dt);
                 rptDemTrangThai.DataSource = dt;
                 rptDemTrangThai.DataBind();
+
+                // Đơn chuyển khoản chưa nhận tiền (chưa hủy) - cùng điều kiện với số xanh trên menu
+                SqlCommand cmd = new SqlCommand(@"
+                    SELECT COUNT(*) FROM DonHang
+                    WHERE PhuongThucTT = N'Chuyển khoản' AND DaThanhToan = 0 AND TrangThai <> N'Đã hủy'", conn);
+                conn.Open();
+                int chuaNhanTien = Convert.ToInt32(cmd.ExecuteScalar());
+                lnkChuaNhanTien.Text = "Chuyển khoản chưa nhận tiền: " + chuaNhanTien;
+                lnkChuaNhanTien.Visible = chuaNhanTien > 0;
             }
         }
 
@@ -90,6 +105,7 @@ namespace TraiCayTuoi.Admin
                     FROM DonHang
                     WHERE (@TrangThai = N'' OR TrangThai = @TrangThai)
                       AND (@MaKH = 0 OR MaKH = @MaKH)
+                      AND (@Tien = '' OR (PhuongThucTT = N'Chuyển khoản' AND DaThanhToan = 0 AND TrangThai <> N'Đã hủy'))
                       AND (@TuNgay IS NULL OR NgayDat >= @TuNgay)
                       AND (@DenNgay IS NULL OR NgayDat < DATEADD(DAY, 1, @DenNgay))
                       AND (@TuKhoa = N''
@@ -101,6 +117,7 @@ namespace TraiCayTuoi.Admin
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 cmd.Parameters.Add("@TrangThai", SqlDbType.NVarChar, 50).Value = ddlTrangThai.SelectedValue;
                 cmd.Parameters.Add("@MaKH", SqlDbType.Int).Value = MaKHLoc();
+                cmd.Parameters.Add("@Tien", SqlDbType.VarChar, 10).Value = ddlThanhToan.SelectedValue;
                 cmd.Parameters.Add("@TuNgay", SqlDbType.Date).Value = coTuNgay ? (object)tuNgay : DBNull.Value;
                 cmd.Parameters.Add("@DenNgay", SqlDbType.Date).Value = coDenNgay ? (object)denNgay : DBNull.Value;
                 cmd.Parameters.Add("@TuKhoa", SqlDbType.NVarChar, 100).Value = tuKhoa;

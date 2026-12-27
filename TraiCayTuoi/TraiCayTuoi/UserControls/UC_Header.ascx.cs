@@ -40,6 +40,25 @@ namespace TraiCayTuoi.UserControls
             lnkGioHang.Text = soLuong > 0
                 ? "Giỏ hàng <span class=\"cart-count\">" + soLuong + "</span>"
                 : "Giỏ hàng";
+
+            // Số đỏ ở "Đơn hàng": số đơn đang xử lý (chờ xác nhận + đang giao) của khách
+            int donDangXuLy = TaiKhoan.DaDangNhap() ? DemDonDangXuLy(TaiKhoan.MaKH()) : 0;
+            lnkDonHang.Text = donDangXuLy > 0
+                ? "Đơn hàng <span class=\"cart-count\" title=\"Đơn đang xử lý\">" + donDangXuLy + "</span>"
+                : "Đơn hàng";
+        }
+
+        private int DemDonDangXuLy(int maKH)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                SqlCommand cmd = new SqlCommand(@"
+                    SELECT COUNT(*) FROM DonHang
+                    WHERE MaKH = @MaKH AND TrangThai IN (N'Chờ xác nhận', N'Đang giao')", conn);
+                cmd.Parameters.Add("@MaKH", SqlDbType.Int).Value = maKH;
+                conn.Open();
+                return Convert.ToInt32(cmd.ExecuteScalar());
+            }
         }
 
 

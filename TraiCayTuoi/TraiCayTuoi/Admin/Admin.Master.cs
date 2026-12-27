@@ -112,51 +112,77 @@ namespace TraiCayTuoi.Admin
         }
 
         // =========================================
-        // SỐ ĐỎ TRÊN MENU (giống Messenger): số việc đang chờ xử lý
-        //   Đơn hàng: đơn "Chờ xác nhận"
-        //   Liên hệ : tin nhắn chưa xử lý
+        // SỐ TRÊN MENU (giống Messenger): số việc đang chờ xử lý
+        //   Đơn hàng : đỏ = đơn "Chờ xác nhận"; xanh = đơn chuyển khoản chưa nhận tiền
+        //   Liên hệ  : đỏ = tin nhắn chưa xử lý
+        //   Đánh giá : đỏ = đánh giá 1-2 sao chưa xem
+        //   Sản phẩm : cam = sản phẩm đang bán nhưng hết hàng (cảnh báo, không gấp)
         // Chạy ở PreRenderComplete = SAU khi trang xử lý xong nút bấm,
-        // nên vừa xác nhận đơn / đánh dấu tin nhắn là số giảm ngay.
+        // nên vừa xử lý xong là số giảm ngay.
         // =========================================
         private void ThemSoCanXuLy(object sender, EventArgs e)
         {
-            int donCho, lienHeCho;
+            int donCho, donChoTien, lienHeCho, danhGiaXau, spHetHang;
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
+                // 1 lần truy vấn lấy cả 5 con số (mỗi con số là 1 truy vấn con)
                 SqlCommand cmd = new SqlCommand(@"
-                    SELECT (SELECT COUNT(*) FROM DonHang WHERE TrangThai = N'Chờ xác nhận') AS DonCho,
-                           (SELECT COUNT(*) FROM LienHe WHERE DaXuLy = 0) AS LienHeCho", conn);
+                    SELECT
+                      (SELECT COUNT(*) FROM DonHang WHERE TrangThai = N'Chờ xác nhận') AS DonCho,
+                      (SELECT COUNT(*) FROM DonHang
+                        WHERE PhuongThucTT = N'Chuyển khoản' AND DaThanhToan = 0 AND TrangThai <> N'Đã hủy') AS DonChoTien,
+                      (SELECT COUNT(*) FROM LienHe WHERE DaXuLy = 0) AS LienHeCho,
+                      (SELECT COUNT(*) FROM DanhGia WHERE SoSao <= 2 AND DaXem = 0) AS DanhGiaXau,
+                      (SELECT COUNT(*) FROM SanPham WHERE TrangThai = 1 AND SoLuong <= 0) AS SPHetHang", conn);
                 conn.Open();
                 using (SqlDataReader r = cmd.ExecuteReader())
                 {
                     r.Read();
                     donCho = Convert.ToInt32(r["DonCho"]);
+                    donChoTien = Convert.ToInt32(r["DonChoTien"]);
                     lienHeCho = Convert.ToInt32(r["LienHeCho"]);
+                    danhGiaXau = Convert.ToInt32(r["DanhGiaXau"]);
+                    spHetHang = Convert.ToInt32(r["SPHetHang"]);
                 }
             }
 
             foreach (MenuItem item in mnuAdmin.Items)
             {
                 // Bỏ số cũ (menu có thể được khôi phục từ ViewState kèm số của lần trước)
-                item.Text = Regex.Replace(item.Text, @"\s*<span class=""menu-badge"">.*?</span>", "");
+                item.Text = Regex.Replace(item.Text, @"\s*<span class=""menu-badge[^""]*""[^>]*>.*?</span>", "");
 
-                string trang = System.IO.Path.GetFileName(item.NavigateUrl).ToLower();
-                if (trang == "quanlydonhang.aspx") item.Text += TaoSoDo(donCho);
-                if (trang == "quanlylienhe.aspx") item.Text += TaoSoDo(lienHeCho);
+                switch (System.IO.Path.GetFileName(item.NavigateUrl).ToLower())
+                {
+                    case "quanlydonhang.aspx":
+                        item.Text += TaoSo(donCho, "", "đơn chờ xác nhận")
+                                   + TaoSo(donChoTien, " badge-blue", "đơn chuyển khoản chưa nhận tiền");
+                        break;
+                    case "quanlylienhe.aspx":
+                        item.Text += TaoSo(lienHeCho, "", "tin nhắn chưa xử lý");
+                        break;
+                    case "quanlydanhgia.aspx":
+                        item.Text += TaoSo(danhGiaXau, "", "đánh giá 1-2 sao chưa xem");
+                        break;
+                    case "quanlysanpham.aspx":
+                        item.Text += TaoSo(spHetHang, " badge-orange", "sản phẩm đang bán nhưng hết hàng");
+                        break;
+                }
             }
 
-            // Tiêu đề tab trình duyệt: "(3) Đơn hàng - Quản trị..." -> thấy ngay cả khi đang ở tab khác
-            int tong = donCho + lienHeCho;
+            // Tiêu đề tab: tổng các việc cần làm (không tính cảnh báo hết hàng)
+            int tong = donCho + donChoTien + lienHeCho + danhGiaXau;
             if (tong > 0)
             {
                 Page.Title = "(" + tong + ") " + Page.Title;
             }
         }
 
-        private static string TaoSoDo(int soLuong)
+        // Tạo 1 số tròn; rê chuột vào số sẽ hiện giải thích (thuộc tính title)
+        private static string TaoSo(int soLuong, string lopMau, string giaiThich)
         {
             if (soLuong <= 0) return "";
-            return " <span class=\"menu-badge\">" + (soLuong > 99 ? "99+" : soLuong.ToString()) + "</span>";
+            return " <span class=\"menu-badge" + lopMau + "\" title=\"" + soLuong + " " + giaiThich + "\">"
+                 + (soLuong > 99 ? "99+" : soLuong.ToString()) + "</span>";
         }
 
         protected void btnDangXuat_Click(object sender, EventArgs e)
