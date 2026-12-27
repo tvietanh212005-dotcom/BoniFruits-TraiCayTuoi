@@ -66,6 +66,10 @@
                                 Text='<%# Convert.ToBoolean(Eval("HienThi")) ? "Ẩn" : "Hiện" %>' />
                             <asp:LinkButton ID="btnDaXem" runat="server" CommandName="DaXem" CommandArgument='<%# Eval("MaDG") %>'
                                 Text="Đã xem" Visible='<%# LaDanhGiaXauMoi(Eval("SoSao"), Eval("DaXem")) %>' />
+                            <%-- Xóa: chỉ quản trị viên (nhân viên chỉ được ẩn, không xóa được đánh giá của khách) --%>
+                            <asp:LinkButton ID="btnXoa" runat="server" CommandName="Xoa" CommandArgument='<%# Eval("MaDG") %>'
+                                Text="Xóa" CssClass="link-danger" Visible='<%# LaQuanTri %>'
+                                OnClientClick="return confirm('Xóa vĩnh viễn đánh giá này? Không thể khôi phục.');" />
                         </div>
                     </ItemTemplate>
                 </asp:TemplateField>
