@@ -2,6 +2,7 @@
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Text.RegularExpressions;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using TraiCayTuoi.Helpers;
@@ -55,6 +56,9 @@ namespace TraiCayTuoi.Admin
 
             Session["Quyen"] = quyen;
 
+            // Gắn số đỏ vào menu ở bước cuối cùng trước khi hiển thị (xem ThemSoCanXuLy)
+            Page.PreRenderComplete += ThemSoCanXuLy;
+
             // 3. Nhân viên mở trang chỉ dành cho quản trị viên -> về Tổng quan kèm thông báo
             if (!PhanQuyen.DuocVaoTrang(quyen, Request.Path))
             {
@@ -105,6 +109,54 @@ namespace TraiCayTuoi.Admin
             {
                 mnuAdmin.Items.Remove(e.Item);
             }
+        }
+
+        // =========================================
+        // SỐ ĐỎ TRÊN MENU (giống Messenger): số việc đang chờ xử lý
+        //   Đơn hàng: đơn "Chờ xác nhận"
+        //   Liên hệ : tin nhắn chưa xử lý
+        // Chạy ở PreRenderComplete = SAU khi trang xử lý xong nút bấm,
+        // nên vừa xác nhận đơn / đánh dấu tin nhắn là số giảm ngay.
+        // =========================================
+        private void ThemSoCanXuLy(object sender, EventArgs e)
+        {
+            int donCho, lienHeCho;
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                SqlCommand cmd = new SqlCommand(@"
+                    SELECT (SELECT COUNT(*) FROM DonHang WHERE TrangThai = N'Chờ xác nhận') AS DonCho,
+                           (SELECT COUNT(*) FROM LienHe WHERE DaXuLy = 0) AS LienHeCho", conn);
+                conn.Open();
+                using (SqlDataReader r = cmd.ExecuteReader())
+                {
+                    r.Read();
+                    donCho = Convert.ToInt32(r["DonCho"]);
+                    lienHeCho = Convert.ToInt32(r["LienHeCho"]);
+                }
+            }
+
+            foreach (MenuItem item in mnuAdmin.Items)
+            {
+                // Bỏ số cũ (menu có thể được khôi phục từ ViewState kèm số của lần trước)
+                item.Text = Regex.Replace(item.Text, @"\s*<span class=""menu-badge"">.*?</span>", "");
+
+                string trang = System.IO.Path.GetFileName(item.NavigateUrl).ToLower();
+                if (trang == "quanlydonhang.aspx") item.Text += TaoSoDo(donCho);
+                if (trang == "quanlylienhe.aspx") item.Text += TaoSoDo(lienHeCho);
+            }
+
+            // Tiêu đề tab trình duyệt: "(3) Đơn hàng - Quản trị..." -> thấy ngay cả khi đang ở tab khác
+            int tong = donCho + lienHeCho;
+            if (tong > 0)
+            {
+                Page.Title = "(" + tong + ") " + Page.Title;
+            }
+        }
+
+        private static string TaoSoDo(int soLuong)
+        {
+            if (soLuong <= 0) return "";
+            return " <span class=\"menu-badge\">" + (soLuong > 99 ? "99+" : soLuong.ToString()) + "</span>";
         }
 
         protected void btnDangXuat_Click(object sender, EventArgs e)
