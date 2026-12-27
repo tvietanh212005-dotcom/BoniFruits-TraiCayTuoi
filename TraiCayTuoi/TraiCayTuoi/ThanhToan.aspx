@@ -9,7 +9,7 @@
             <h1>Thanh toán</h1>
         </div>
 
-        <asp:Label ID="lblThongBao" runat="server" Visible="false" />
+        <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" />
 
         <div class="cart-layout">
 

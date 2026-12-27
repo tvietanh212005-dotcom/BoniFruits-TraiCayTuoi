@@ -95,6 +95,8 @@ namespace TraiCayTuoi.Admin
                     btnDaThanhToan.Visible = phuongThuc == "Chuyển khoản" && !daThanhToan
                                              && trangThai != XuLyDonHang.DA_HUY;
 
+                    btnXoaDon.Visible = trangThai == XuLyDonHang.DA_HUY && PhanQuyen.LaQuanTri();
+
                     lblKetThuc.Text = (trangThai == XuLyDonHang.DA_GIAO || trangThai == XuLyDonHang.DA_HUY)
                         ? "Đơn đã kết thúc, không thể đổi trạng thái." : "";
 
@@ -158,6 +160,64 @@ namespace TraiCayTuoi.Admin
 
             HienThongBao("Đã xác nhận nhận tiền chuyển khoản.", true);
             LoadDonHang();
+        }
+
+        // =========================================
+        // XÓA ĐƠN ĐÃ HỦY
+        // Xóa chi tiết trước rồi mới xóa đơn (khóa ngoại ChiTietDonHang -> DonHang),
+        // gói trong 1 Transaction: lỗi giữa chừng thì không xóa gì cả.
+        // Tồn kho và lượt mã giảm giá đã được trả lại lúc hủy nên không cần xử lý thêm.
+        // =========================================
+
+        protected void btnXoaDon_Click(object sender, EventArgs e)
+        {
+            // Kiểm tra lại ở máy chủ: nút bị ẩn chưa đủ, người dùng có thể tự gửi yêu cầu
+            if (!PhanQuyen.LaQuanTri())
+            {
+                HienThongBao("Chỉ quản trị viên mới được xóa đơn.", false);
+                return;
+            }
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                SqlTransaction tran = conn.BeginTransaction();
+
+                try
+                {
+                    SqlCommand cmdTT = new SqlCommand(
+                        "SELECT TrangThai FROM DonHang WITH (UPDLOCK) WHERE MaDH = @MaDH", conn, tran);
+                    cmdTT.Parameters.Add("@MaDH", SqlDbType.Int).Value = MaDH;
+                    object tt = cmdTT.ExecuteScalar();
+
+                    if (tt == null || tt.ToString() != XuLyDonHang.DA_HUY)
+                    {
+                        tran.Rollback();
+                        HienThongBao("Chỉ xóa được đơn đang ở trạng thái \"Đã hủy\".", false);
+                        LoadDonHang();
+                        return;
+                    }
+
+                    SqlCommand cmdCT = new SqlCommand(
+                        "DELETE FROM ChiTietDonHang WHERE MaDH = @MaDH", conn, tran);
+                    cmdCT.Parameters.Add("@MaDH", SqlDbType.Int).Value = MaDH;
+                    cmdCT.ExecuteNonQuery();
+
+                    SqlCommand cmdDH = new SqlCommand(
+                        "DELETE FROM DonHang WHERE MaDH = @MaDH AND TrangThai = N'Đã hủy'", conn, tran);
+                    cmdDH.Parameters.Add("@MaDH", SqlDbType.Int).Value = MaDH;
+                    cmdDH.ExecuteNonQuery();
+
+                    tran.Commit();
+                }
+                catch
+                {
+                    tran.Rollback();
+                    throw;
+                }
+            }
+
+            Response.Redirect("~/Admin/QuanLyDonHang.aspx?xoa=" + MaDH);
         }
 
         private void HienThongBao(string noiDung, bool thanhCong)

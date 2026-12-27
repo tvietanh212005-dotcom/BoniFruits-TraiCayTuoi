@@ -5,7 +5,7 @@
 
     <h1>Quản lý khách hàng</h1>
 
-    <asp:Label ID="lblThongBao" runat="server" Visible="false" />
+    <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" />
 
     <asp:Panel ID="pnlLoc" runat="server" CssClass="admin-filter panel" DefaultButton="btnLoc">
         <asp:TextBox ID="txtTimKiem" runat="server" CssClass="form-control" placeholder="Tên, email hoặc số điện thoại" />

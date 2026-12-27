@@ -17,6 +17,12 @@ namespace TraiCayTuoi.Admin
             {
                 LoadDanhMuc();
 
+                // ?loc=het: sản phẩm đang bán nhưng hết hàng (từ số cam trên menu)
+                if (Request.QueryString["loc"] == "het")
+                {
+                    ddlTrangThai.SelectedValue = "het";
+                }
+
                 // Thông báo sau khi lưu ở trang SanPhamForm (SanPhamForm chuyển về kèm ?luu=ok)
                 if (Request.QueryString["luu"] == "ok")
                 {
@@ -72,7 +78,8 @@ namespace TraiCayTuoi.Admin
                       AND (@TrangThai = '' OR
                            (@TrangThai = '1' AND sp.TrangThai = 1) OR
                            (@TrangThai = '0' AND sp.TrangThai = 0) OR
-                           (@TrangThai = 'saphet' AND sp.SoLuong <= 10))
+                           (@TrangThai = 'saphet' AND sp.SoLuong <= 10) OR
+                           (@TrangThai = 'het' AND sp.TrangThai = 1 AND sp.SoLuong <= 0))
                     ORDER BY sp.MaSP DESC";
 
                 SqlCommand cmd = new SqlCommand(sql, conn);
@@ -87,6 +94,13 @@ namespace TraiCayTuoi.Admin
                 gvSanPham.DataBind();
 
                 lblSoLuong.Text = dt.Rows.Count + " sản phẩm";
+
+                SqlCommand cmdHet = new SqlCommand(
+                    "SELECT COUNT(*) FROM SanPham WHERE TrangThai = 1 AND SoLuong <= 0", conn);
+                conn.Open();   // Fill ở trên đã tự đóng kết nối
+                int soHet = Convert.ToInt32(cmdHet.ExecuteScalar());
+                lnkHetHang.Visible = soHet > 0 && trangThai != "het";
+                lnkHetHang.Text = "Có " + soHet + " sản phẩm đang bán nhưng đã hết hàng. Bấm để xem và nhập thêm.";
             }
         }
 

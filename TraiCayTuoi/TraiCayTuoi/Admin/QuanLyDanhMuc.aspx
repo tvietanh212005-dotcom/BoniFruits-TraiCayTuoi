@@ -5,7 +5,7 @@
 
     <h1>Quản lý danh mục</h1>
 
-    <asp:Label ID="lblThongBao" runat="server" Visible="false" />
+    <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" />
 
     <%-- THÊM DANH MỤC --%>
     <asp:Panel ID="pnlThem" runat="server" CssClass="panel admin-filter" DefaultButton="btnThem">

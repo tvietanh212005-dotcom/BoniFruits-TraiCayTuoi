@@ -8,7 +8,50 @@ namespace TraiCayTuoi
 {
     public partial class DonHangPage
     {
-        protected global::System.Web.UI.WebControls.DropDownList ddlTrangThai;
-        protected global::System.Web.UI.WebControls.GridView gvDonHang;
+
+        /// <summary>
+        /// lblThongBao control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Label lblThongBao;
+
+        /// <summary>
+        /// rptTab control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Repeater rptTab;
+
+        /// <summary>
+        /// pnlTrong control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Panel pnlTrong;
+
+        /// <summary>
+        /// litTrong control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Literal litTrong;
+
+        /// <summary>
+        /// lnkMuaSam control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.HyperLink lnkMuaSam;
+
+        /// <summary>
+        /// rptDonHang control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Repeater rptDonHang;
+
+        /// <summary>
+        /// lnkTrangTruoc control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.HyperLink lnkTrangTruoc;
+
+        /// <summary>
+        /// lblTrang control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Label lblTrang;
+
+        /// <summary>
+        /// lnkTrangSau control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.HyperLink lnkTrangSau;
     }
 }

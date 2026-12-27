@@ -13,6 +13,11 @@ namespace TraiCayTuoi.Admin
         protected global::System.Web.UI.WebControls.DropDownList ddlSoSao;
         protected global::System.Web.UI.WebControls.DropDownList ddlHienThi;
         protected global::System.Web.UI.WebControls.Button btnLoc;
+
+        /// <summary>
+        /// btnDaXemTatCa control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Button btnDaXemTatCa;
         protected global::System.Web.UI.WebControls.GridView gvDanhGia;
     }
 }

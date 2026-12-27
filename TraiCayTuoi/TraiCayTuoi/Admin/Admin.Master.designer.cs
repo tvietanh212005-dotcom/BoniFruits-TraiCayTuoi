@@ -11,6 +11,11 @@ namespace TraiCayTuoi.Admin
         protected global::System.Web.UI.WebControls.ContentPlaceHolder HeadContent;
         protected global::System.Web.UI.WebControls.HyperLink lnkBrand;
         protected global::System.Web.UI.WebControls.Label lblHoTen;
+
+        /// <summary>
+        /// lblVaiTro control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Label lblVaiTro;
         protected global::System.Web.UI.WebControls.HyperLink lnkXemWeb;
         protected global::System.Web.UI.WebControls.LinkButton btnDangXuat;
         protected global::System.Web.UI.WebControls.SiteMapDataSource smdsAdmin;

@@ -39,6 +39,8 @@
             <asp:HyperLink ID="lnkGioHang" runat="server" NavigateUrl="~/GioHang.aspx">Giỏ hàng</asp:HyperLink>
 
             <asp:HyperLink ID="lnkDonHang" runat="server" NavigateUrl="~/DonHang.aspx">Đơn hàng</asp:HyperLink>
+
+            <asp:HyperLink ID="lnkLienHe" runat="server" NavigateUrl="~/LienHe.aspx">Liên hệ</asp:HyperLink>
         </div>
 
         <%-- TÀI KHOẢN: chưa đăng nhập -> hiện Đăng nhập / Đăng ký --%>

@@ -52,14 +52,14 @@
 
                     <div class="product">
 
-                        <a href='<%# "ChiTietSanPham.aspx?MaSP=" + Eval("MaSP") %>'>
+                        <a href='<%# "ChiTietSanPham.aspx?MaSP=" + Eval("MaSP") %>' title='<%# Server.HtmlEncode(Eval("TenSP").ToString()) %>'>
                             <img src='<%# "Images/" + Eval("HinhAnh") %>'
                                  class="product-image"
                                  alt='<%# Eval("TenSP") %>' />
                         </a>
 
                         <h3>
-                            <a href='<%# "ChiTietSanPham.aspx?MaSP=" + Eval("MaSP") %>'>
+                            <a href='<%# "ChiTietSanPham.aspx?MaSP=" + Eval("MaSP") %>' title='<%# Server.HtmlEncode(Eval("TenSP").ToString()) %>'>
                                 <%# Eval("TenSP") %>
                             </a>
                         </h3>

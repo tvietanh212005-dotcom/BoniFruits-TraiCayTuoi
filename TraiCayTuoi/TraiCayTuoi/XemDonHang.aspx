@@ -9,7 +9,7 @@
             <asp:HyperLink ID="lnkDonHang" runat="server" NavigateUrl="~/DonHang.aspx">← Đơn hàng của tôi</asp:HyperLink>
         </div>
 
-        <asp:Label ID="lblThongBao" runat="server" Visible="false" />
+        <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" />
 
         <div class="order-head">
             <h1>Đơn hàng #<asp:Label ID="lblMaDH" runat="server" /></h1>
@@ -21,7 +21,7 @@
 
         <div class="cart-layout">
 
-            <div class="cart-table-box">
+            <div class="cart-table-box" id="san-pham">
                 <h3 class="box-title">Sản phẩm</h3>
 
                 <asp:Repeater ID="rptChiTiet" runat="server">
@@ -32,9 +32,11 @@
                                 <a href='<%# ResolveUrl("~/ChiTietSanPham.aspx?MaSP=" + Eval("MaSP")) %>'><%# Eval("TenSP") %></a>
                                 <div class="muted"><%# Eval("SoLuong") %> <%# Eval("DonVi") %> × <%# String.Format("{0:N0}đ", Eval("DonGia")) %></div>
                                 <%-- Đơn đã giao: gợi ý đánh giá sản phẩm --%>
-                                <asp:HyperLink ID="lnkDanhGia" runat="server" Visible='<%# DaGiao %>'
+                                <asp:HyperLink ID="lnkDanhGia" runat="server"
+                                    Visible='<%# DaGiao && !Convert.ToBoolean(Eval("DaDanhGia")) %>'
                                     NavigateUrl='<%# "~/ChiTietSanPham.aspx?MaSP=" + Eval("MaSP") + "#danh-gia" %>'
-                                    CssClass="small-link">Đánh giá sản phẩm</asp:HyperLink>
+                                    CssClass="small-link">★ Đánh giá sản phẩm</asp:HyperLink>
+                                <%# DaGiao && Convert.ToBoolean(Eval("DaDanhGia")) ? "<span class='paid'>✓ Đã đánh giá</span>" : "" %>
                             </div>
                             <strong><%# String.Format("{0:N0}đ", Eval("ThanhTien")) %></strong>
                         </div>

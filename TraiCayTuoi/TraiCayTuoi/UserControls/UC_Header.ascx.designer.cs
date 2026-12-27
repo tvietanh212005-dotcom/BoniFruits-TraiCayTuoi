@@ -21,6 +21,11 @@ namespace TraiCayTuoi.UserControls
         protected global::System.Web.UI.WebControls.Repeater rptDanhMuc;
         protected global::System.Web.UI.WebControls.HyperLink lnkGioHang;
         protected global::System.Web.UI.WebControls.HyperLink lnkDonHang;
+
+        /// <summary>
+        /// lnkLienHe control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.HyperLink lnkLienHe;
         protected global::System.Web.UI.WebControls.Panel pnlChuaDangNhap;
         protected global::System.Web.UI.WebControls.HyperLink lnkDangNhap;
         protected global::System.Web.UI.WebControls.HyperLink lnkDangKy;

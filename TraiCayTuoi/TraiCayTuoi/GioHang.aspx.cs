@@ -13,6 +13,13 @@ namespace TraiCayTuoi
         {
             if (!IsPostBack)
             {
+                // Từ nút "Mua lại" ở trang Đơn hàng: có món không thêm được vì hết hàng / ngừng bán
+                int thieu;
+                if (int.TryParse(Request.QueryString["thieu"], out thieu) && thieu > 0)
+                {
+                    HienThongBao("Đã thêm lại các sản phẩm còn hàng. Có " + thieu +
+                        " sản phẩm đã hết hàng hoặc ngừng bán nên không thêm được.", false);
+                }
                 HienThiGioHang();
             }
         }

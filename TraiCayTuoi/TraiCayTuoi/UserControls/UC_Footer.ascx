@@ -36,6 +36,8 @@
                     <li><asp:HyperLink ID="lnkSanPham" runat="server" NavigateUrl="~/SanPham.aspx">Sản phẩm</asp:HyperLink></li>
                     <li><asp:HyperLink ID="lnkGioHang" runat="server" NavigateUrl="~/GioHang.aspx">Giỏ hàng</asp:HyperLink></li>
                     <li><asp:HyperLink ID="lnkDonHang" runat="server" NavigateUrl="~/DonHang.aspx">Đơn hàng của tôi</asp:HyperLink></li>
+                    <li><asp:HyperLink ID="lnkGioiThieu" runat="server" NavigateUrl="~/GioiThieu.aspx">Giới thiệu</asp:HyperLink></li>
+                    <li><asp:HyperLink ID="lnkLienHe" runat="server" NavigateUrl="~/LienHe.aspx">Liên hệ</asp:HyperLink></li>
                 </ul>
             </div>
 

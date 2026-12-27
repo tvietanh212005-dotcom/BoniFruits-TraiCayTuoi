@@ -5,7 +5,7 @@
 
     <h1>Đánh giá sản phẩm</h1>
 
-    <asp:Label ID="lblThongBao" runat="server" Visible="false" />
+    <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" />
 
     <asp:Panel ID="pnlLoc" runat="server" CssClass="admin-filter panel" DefaultButton="btnLoc">
         <asp:DropDownList ID="ddlSoSao" runat="server" CssClass="form-control">
@@ -20,11 +20,16 @@
             <asp:ListItem Value="" Text="Tất cả" />
             <asp:ListItem Value="1" Text="Đang hiển thị" />
             <asp:ListItem Value="0" Text="Đã ẩn" />
+            <asp:ListItem Value="moi" Text="Đánh giá 1-2 sao chưa xem" />
         </asp:DropDownList>
         <asp:Button ID="btnLoc" runat="server" Text="Lọc" CssClass="btn" OnClick="btnLoc_Click" />
     </asp:Panel>
 
     <div class="panel">
+        <%-- Chỉ hiện khi còn đánh giá xấu chưa xem --%>
+        <asp:Button ID="btnDaXemTatCa" runat="server" Text="Đánh dấu tất cả đã xem" CssClass="btn btn-light"
+            OnClick="btnDaXemTatCa_Click" Visible="false" />
+
         <asp:GridView ID="gvDanhGia" runat="server"
             AutoGenerateColumns="false"
             CssClass="data-table"
@@ -38,7 +43,11 @@
                 <asp:BoundField DataField="TenSP" HeaderText="Sản phẩm" />
                 <asp:BoundField DataField="HoTen" HeaderText="Khách hàng" />
                 <asp:TemplateField HeaderText="Số sao">
-                    <ItemTemplate><span class="stars"><%# Eval("SoSao") %> ★</span></ItemTemplate>
+                    <ItemTemplate>
+                        <span class="stars"><%# Eval("SoSao") %> ★</span>
+                        <%-- Đánh giá 1-2 sao chưa xem: gắn nhãn "Mới" --%>
+                        <%# LaDanhGiaXauMoi(Eval("SoSao"), Eval("DaXem")) ? "<span class='badge badge-cancel'>Mới</span>" : "" %>
+                    </ItemTemplate>
                 </asp:TemplateField>
                 <asp:TemplateField HeaderText="Nội dung">
                     <ItemTemplate><%# Server.HtmlEncode(Convert.ToString(Eval("NoiDung"))) %></ItemTemplate>
@@ -52,8 +61,12 @@
                 </asp:TemplateField>
                 <asp:TemplateField>
                     <ItemTemplate>
-                        <asp:LinkButton ID="btnAnHien" runat="server" CommandName="AnHien" CommandArgument='<%# Eval("MaDG") %>'
-                            Text='<%# Convert.ToBoolean(Eval("HienThi")) ? "Ẩn" : "Hiện" %>' />
+                        <div class="row-actions">
+                            <asp:LinkButton ID="btnAnHien" runat="server" CommandName="AnHien" CommandArgument='<%# Eval("MaDG") %>'
+                                Text='<%# Convert.ToBoolean(Eval("HienThi")) ? "Ẩn" : "Hiện" %>' />
+                            <asp:LinkButton ID="btnDaXem" runat="server" CommandName="DaXem" CommandArgument='<%# Eval("MaDG") %>'
+                                Text="Đã xem" Visible='<%# LaDanhGiaXauMoi(Eval("SoSao"), Eval("DaXem")) %>' />
+                        </div>
                     </ItemTemplate>
                 </asp:TemplateField>
             </Columns>
